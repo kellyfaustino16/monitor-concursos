@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Meus concursos</title>
+<style>
+:root{--bg:#f5f6f2;--card:#fff;--ink:#1d2623;--mut:#5e6b66;--line:#dde2dc;--ac:#0f766e;--ok:#166534;--warn:#92400e}
+@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1a2321;--ink:#e8eeeb;--mut:#9aa8a2;--line:#2c3834;--ac:#5eead4;--ok:#86efac;--warn:#fcd34d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:1rem;max-width:960px;margin-inline:auto}
+h1{margin:.5rem 0 0;font-size:1.6rem}#up{color:var(--mut);margin:0 0 1rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.4rem .8rem;border-radius:99px;cursor:pointer;font:inherit}
+nav button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:.8rem}
+article h2{font-size:1.05rem;margin:0 0 .4rem}article a{color:var(--ac)}
+.st{font-weight:600;color:var(--ok)}.st.p{color:var(--warn)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;margin:.5rem 0 0}dt{color:var(--mut)}dd{margin:0}
+</style></head><body>
+<h1>Meus concursos</h1><p id="up">Carregando…</p><nav id="f"></nav><main id="l"></main>
+<script>
+const br=d=>d?d.split("-").reverse().join("/"):"não informada";
+const money=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"não informado";
+let all=[],cat="Todos";
+function draw(){
+  const cats=["Todos",...new Set(all.map(c=>c.categoria))];
+  f.innerHTML=cats.map(c=>`<button aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("");
+  f.querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});
+  const rows=all.filter(c=>cat=="Todos"||c.categoria==cat);
+  l.innerHTML=rows.length?rows.map(c=>`<article><h2><a href="${c.link}" target="_blank" rel="noopener">${c.titulo}</a></h2>
+  <span class="st ${c.status=="inscrições abertas"?"":"p"}">${c.status}</span> · ${c.categoria}
+  <dl><dt>Salário</dt><dd>${money(c.salario)}</dd><dt>Inscrições</dt><dd>${br(c.insc_ini)} a ${br(c.insc_fim)}</dd>
+  <dt>Prova</dt><dd>${br(c.prova)}</dd><dt>Vagas</dt><dd>${c.vagas||"não informado"}</dd>
+  <dt>Benefícios</dt><dd>${c.beneficios.join(", ")||"não informado"}</dd>
+  ${c.qualquer_curso?"<dt>Formação</dt><dd>Aceita qualquer curso superior</dd>":""}</dl></article>`).join(""):"<p>Nenhum concurso aberto dentro dos seus critérios agora.</p>";
+}
+fetch("data/concursos.json").then(r=>r.json()).then(d=>{all=d.concursos;
+  up.textContent="Atualizado em "+new Date(d.atualizado).toLocaleString("pt-BR");draw()})
+ .catch(()=>up.textContent="Ainda sem dados. Rode o workflow uma vez no GitHub Actions.");
+</script></body></html>
