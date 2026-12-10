@@ -6,6 +6,12 @@ HOJE = dt.date.today()
 H = {"User-Agent": "Mozilla/5.0 (monitor-concursos pessoal)"}
 DATA = "data/concursos.json"
 
+MESES = {"janeiro":1,"fevereiro":2,"março":3,"marco":3,"abril":4,"maio":5,"junho":6,"julho":7,
+         "agosto":8,"setembro":9,"outubro":10,"novembro":11,"dezembro":12}
+MES = r"(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
+RANGE = re.compile(rf"(\d{{1,2}})(?:º)?(?:\s+de\s+{MES})?(?:\s+de\s+(\d{{4}}))?\s*(?:a|à|até|e|ao dia)\s*(\d{{1,2}})(?:º)?\s+de\s+{MES}(?:\s+de\s+(\d{{4}}))?", re.I)
+UNICA = re.compile(rf"(\d{{1,2}})(?:º)?\s+de\s+{MES}(?:\s+de\s+(\d{{4}}))?", re.I)
+
 def get(url):
     r = requests.get(url, headers=H, timeout=30)
     r.raise_for_status()
@@ -17,50 +23,84 @@ def coletar():
         try:
             if f["tipo"] == "rss":
                 for e in feedparser.parse(get(f["url"]).content).entries[:60]:
-                    itens[e.link] = {"titulo": e.title, "link": e.link}
+                    itens[e.link] = {"titulo": e.title, "link": e.link, "resumo": e.get("summary", "")}
             else:
                 s = BeautifulSoup(get(f["url"]).text, "html.parser")
                 for a in s.find_all("a", href=re.compile(f["link_regex"])):
-                    itens[a["href"]] = {"titulo": a.get_text(" ", strip=True), "link": a["href"]}
+                    itens[a["href"]] = {"titulo": a.get_text(" ", strip=True), "link": a["href"], "resumo": ""}
         except Exception as ex:
             print("Falha na fonte", f["nome"], ex)
     return list(itens.values())
 
-def datas(trecho):
-    out = []
-    for d, m, a in re.findall(r"(\d{1,2})/(\d{1,2})/(\d{4})", trecho):
-        try: out.append(dt.date(int(a), int(m), int(d)))
-        except ValueError: pass
-    return out
+def mk(d, m, y=None):
+    try:
+        if y: return dt.date(int(y), m, int(d))
+        for ano in (HOJE.year, HOJE.year + 1, HOJE.year - 1):
+            c = dt.date(ano, m, int(d))
+            if -45 <= (c - HOJE).days <= 320: return c
+        return dt.date(HOJE.year, m, int(d))
+    except ValueError:
+        return None
+
+def periodo(tr):
+    """Retorna (inicio, fim) de um trecho com datas por extenso ou dd/mm/aaaa."""
+    m = RANGE.search(tr)
+    if m:
+        d1, m1, y1, d2, m2, y2 = m.groups()
+        mm2 = MESES[m2.lower()]; mm1 = MESES[m1.lower()] if m1 else mm2
+        yf = int(y2) if y2 else None
+        yi = int(y1) if y1 else ((yf - (1 if mm1 > mm2 else 0)) if yf else None)
+        a, b = mk(d1, mm1, yi), mk(d2, mm2, yf)
+        if a and b: return a, b
+    nums = re.findall(r"(\d{1,2})/(\d{1,2})/(\d{4})", tr)
+    if len(nums) >= 2:
+        a, b = mk(nums[0][0], int(nums[0][1]), nums[0][2]), mk(nums[1][0], int(nums[1][1]), nums[1][2])
+        if a and b: return a, b
+    return None
+
+def unica(tr):
+    m = UNICA.search(tr)
+    if m: return mk(m.group(1), MESES[m.group(2).lower()], m.group(3))
+    m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", tr)
+    if m: return mk(m.group(1), int(m.group(2)), m.group(3))
 
 def extrair(it):
-    t = BeautifulSoup(get(it["link"]).text, "html.parser").get_text(" ", strip=True)
+    corpo = BeautifulSoup(get(it["link"]).text, "html.parser").get_text(" ", strip=True)
+    corpo = re.split(r"Coment[aá]rios|Veja também", corpo)[0]
+    t = it.get("resumo", "") + " " + corpo
     low = (it["titulo"] + " " + t).lower()
-    sal = [float(v.replace(".", "").replace(",", ".")) for v in re.findall(r"R\$\s?([\d\.]+,\d{2})", t)]
-    sal = [s for s in sal if 1000 <= s <= 80000]
-    insc = []
-    for m in re.finditer(r"inscri", t, re.I):
-        insc += datas(t[m.start():m.start() + 220])
-    prova = []
+    sal = []
+    for v in re.findall(r"R\$\s?(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:,\d{2})?)", t):
+        try: sal.append(float(v.replace(".", "").replace(",", ".")))
+        except ValueError: pass
+    sal = [x for x in sal if 1000 <= x <= 80000]
+    ini = fim = None
+    jan = [t[m.start():m.start() + 170] for m in re.finditer(r"inscri", t, re.I)]
+    for w in jan:
+        p = periodo(w)
+        if p: ini, fim = p; break
+    if not fim:
+        for w in jan:
+            m = re.search(r"at[eé]\s+(.{0,40})", w, re.I)
+            d = unica(m.group(1)) if m else None
+            if d: fim = d; break
+    prova = None
     for m in re.finditer(r"prova", t, re.I):
-        prova += datas(t[m.start():m.start() + 150])
-    tl = it["titulo"].lower()
-    if "superior" in tl: nivel = "superior"
-    elif "médio" in tl or "medio" in tl: nivel = "medio"
-    else:
-        nivel = "superior" if re.search(r"n[ií]vel superior|ensino superior|gradua", low) else \
-                "medio" if re.search(r"n[ií]vel m[eé]dio|ensino m[eé]dio", low) else "?"
+        d = unica(t[m.start():m.start() + 140])
+        if d and d >= HOJE: prova = d; break
+    niv = []
+    if re.search(r"(n[ií]veis?|ensino)[^.]{0,80}m[eé]dio|n[ií]vel m[eé]dio", low): niv.append("medio")
+    if re.search(r"(n[ií]veis?|ensino)[^.]{0,80}superior|n[ií]vel superior|ensino superior|gradua[cç][aã]o", low): niv.append("superior")
     vagas = re.search(r"(\d[\d\.]*)\s+vagas?", t, re.I)
     it.update(
-        low=low, nivel=nivel, salario=max(sal) if sal else None,
-        insc_ini=min(insc).isoformat() if insc else None,
-        insc_fim=max(insc).isoformat() if insc else None,
-        prova=min([d for d in prova if d >= HOJE], default=None),
+        low=low, niveis=niv, nivel=" e ".join(niv) or "não identificado",
+        salario=max(sal) if sal else None,
+        insc_ini=ini.isoformat() if ini else None, insc_fim=fim.isoformat() if fim else None,
+        prova=prova.isoformat() if prova else None,
         vagas=vagas.group(1) if vagas else None,
         beneficios=sorted({b for b in CFG["beneficios"] if b in low}),
         qualquer_curso=bool(re.search(r"qualquer (curso|[aá]rea|forma[cç][aã]o)", low)),
     )
-    it["prova"] = it["prova"].isoformat() if it["prova"] else None
     return it
 
 def outro_estado(titulo):
@@ -69,14 +109,13 @@ def outro_estado(titulo):
     return any(re.search(rf"\b{re.escape(n)}\b", titulo, re.I) for n in CFG["nomes_excluir"])
 
 def categoria(it):
-    c, sal, niv = CFG["categorias"], it["salario"], it["nivel"]
-    tl = (it["titulo"]).lower()
-    def tem(k): return any(p in it["low"] for p in c[k]["palavras"])
-    if any(p in tl for p in c["fisioterapia"]["palavras"]): return "Fisioterapia"
-    if any(p in tl for p in c["biologia"]["palavras"]): return "Biologia"
-    if tem("ti") and niv == "superior" and sal and sal > CFG["salario_ti_min"]: return "TI"
-    if tem("administrativo") and niv == "superior" and sal and sal > CFG["salario_adm_min"]: return "Administrativo"
-    if niv == "medio" and sal and sal > CFG["salario_medio_min"]: return "Nível médio"
+    c, sal, nv, low = CFG["categorias"], it["salario"], it["niveis"], it["low"]
+    def tem(k): return any(p in low for p in c[k]["palavras"])
+    if tem("fisioterapia"): return "Fisioterapia"
+    if tem("biologia"): return "Biologia"
+    if tem("ti") and "superior" in nv and sal and sal > CFG["salario_ti_min"]: return "TI"
+    if tem("administrativo") and "superior" in nv and sal and sal > CFG["salario_adm_min"]: return "Administrativo"
+    if "medio" in nv and sal and sal > CFG["salario_medio_min"]: return "Nível médio"
     return None
 
 def status(it):
@@ -91,39 +130,32 @@ def msg(it, novo):
     sal = f"R$ {it['salario']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if it["salario"] else "não informado"
     return (f"{'🆕' if novo else '🔄'} <b>{it['titulo']}</b>\n"
             f"Área: {it['categoria']} | Nível: {it['nivel']}\nSituação: <b>{it['status']}</b>\n"
-            f"💰 Salário: {sal}\n📝 Inscrições: {br(it['insc_ini'])} a {br(it['insc_fim'])}\n"
+            f"💰 Maior salário do edital: {sal}\n📝 Inscrições: {br(it['insc_ini'])} a {br(it['insc_fim'])}\n"
             f"📅 Prova: {br(it['prova'])}\n👥 Vagas: {it['vagas'] or 'não informado'}\n"
             f"🎁 Benefícios: {', '.join(it['beneficios']) or 'não informado'}\n"
             + ("🎓 Aceita qualquer curso superior\n" if it["qualquer_curso"] else "") + it["link"])
 
 def telegram(texto):
     tok, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    if not tok or not chat:
-        print("Telegram não configurado (token ou chat id vazio)"); print(texto); return
-    r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                      data={"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": True})
-    print("Telegram:", r.status_code)
+    if not tok: print(texto); return
+    requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                  data={"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": True})
 
 def main():
     antigos = {i["link"]: i for i in json.load(open(DATA))["concursos"]} if os.path.exists(DATA) else {}
-    brutos = coletar()
-    print("Itens coletados:", len(brutos))
     final = []
-    for it in brutos:
-        if outro_estado(it["titulo"]):
-            print("DESCARTADO (outro estado):", it["titulo"]); continue
+    for it in coletar():
+        if outro_estado(it["titulo"]): continue
         try: it = extrair(it)
         except Exception as ex: print("Falha", it["link"], ex); continue
         it["categoria"], it["status"] = categoria(it), status(it)
-        if not it["categoria"] or it["status"] == "encerrado":
-            print("DESCARTADO:", it["status"], "| nivel", it["nivel"], "| salario", it["salario"], "|", it["titulo"]); continue
+        if not it["categoria"] or it["status"] == "encerrado": continue
         del it["low"]
         it["assinatura"] = hashlib.md5(json.dumps([it[k] for k in ("status", "insc_ini", "insc_fim", "prova", "salario")]).encode()).hexdigest()
         ant = antigos.get(it["link"])
         if not ant or ant["assinatura"] != it["assinatura"]:
             telegram(msg(it, novo=not ant))
         final.append(it)
-    print("Aprovados:", len(final))
     final.sort(key=lambda i: i["insc_fim"] or "9999")
     json.dump({"atualizado": dt.datetime.now().isoformat(timespec="minutes"), "concursos": final},
               open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

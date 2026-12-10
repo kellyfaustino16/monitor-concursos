@@ -1,9 +1,7 @@
 # ===== FONTES (ajuste/valide as URLs no primeiro teste) =====
 fontes:
-  - {nome: "PCI Concursos - MG",       tipo: rss,  url: "https://www.pciconcursos.com.br/rss/concursos/mg/"}
-  - {nome: "PCI Concursos - Nacional", tipo: rss,  url: "https://www.pciconcursos.com.br/rss/concursos/nacional/"}
-  # tipo html: pega links da página cujo href casa com o regex
-  # - {nome: "Exemplo", tipo: html, url: "https://site/lista", link_regex: "/concurso/"}
+  - {nome: "Folha Dirigida - Concursos abertos", tipo: rss, url: "https://folha.qconcursos.com/concursos-abertos/feed"}
+  - {nome: "Folha Dirigida - Minas Gerais",      tipo: rss, url: "https://folha.qconcursos.com/concursos-minas-gerais-mg/feed"}
 
 # ===== CRITÉRIOS =====
 salario_medio_min: 3000
