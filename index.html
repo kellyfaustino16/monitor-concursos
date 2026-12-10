@@ -1,36 +1,74 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Meus concursos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar Concursos</title>
 <style>
-:root{--bg:#f5f6f2;--card:#fff;--ink:#1d2623;--mut:#5e6b66;--line:#dde2dc;--ac:#0f766e;--ok:#166534;--warn:#92400e}
-@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1a2321;--ink:#e8eeeb;--mut:#9aa8a2;--line:#2c3834;--ac:#5eead4;--ok:#86efac;--warn:#fcd34d}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:1rem;max-width:960px;margin-inline:auto}
-h1{margin:.5rem 0 0;font-size:1.6rem}#up{color:var(--mut);margin:0 0 1rem}
-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.4rem .8rem;border-radius:99px;cursor:pointer;font:inherit}
-nav button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:.8rem}
-article h2{font-size:1.05rem;margin:0 0 .4rem}article a{color:var(--ac)}
-.st{font-weight:600;color:var(--ok)}.st.p{color:var(--warn)}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;margin:.5rem 0 0}dt{color:var(--mut)}dd{margin:0}
+:root{--bg:#0b0f0e;--card:#161c1a;--card2:#1e2623;--ink:#eef3f1;--mut:#93a39d;--line:#27322f;--ok:#4ade80;--okbg:#10301d;--warn:#fbbf24;--warnbg:#3a2a08;--gray:#2a3330}
+@media(prefers-color-scheme:light){:root{--bg:#f3f5f2;--card:#fff;--card2:#eef2ef;--ink:#16201d;--mut:#5b6b65;--line:#d9e0db;--ok:#15803d;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--gray:#e5e9e6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:1rem;max-width:720px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}h1{margin:0;font-size:1.6rem}
+#up{font-size:.8rem;color:var(--mut);margin:.2rem 0 1rem}
+.on{background:var(--okbg);color:var(--ok);border-radius:99px;padding:.2rem .7rem;font-size:.85rem;font-weight:600}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:2px solid transparent;border-radius:16px;padding:1rem;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.kpi b{display:block;font-size:2.1rem;line-height:1.1}.kpi span{color:var(--mut);font-size:.9rem}
+.kpi.g b{color:var(--ok)}.kpi.a b{color:var(--warn)}.kpi[aria-pressed=true]{border-color:var(--ok)}
+h2{font-size:1.1rem;margin:1.2rem 0 .6rem}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
+.grp button{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.4rem .85rem;font:inherit;font-size:.9rem;cursor:pointer}
+.grp button[aria-pressed=true]{background:var(--ok);color:#06210f;border-color:var(--ok);font-weight:600}
+.lbl{color:var(--mut);font-size:.85rem;margin:.3rem 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:.8rem}
+.top{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
+article h3{margin:0;font-size:1.05rem;line-height:1.3}article h3 a{color:var(--ink);text-decoration:none}
+.badge{white-space:nowrap;border-radius:99px;padding:.2rem .7rem;font-size:.8rem;font-weight:600}
+.b-aberto{background:var(--okbg);color:var(--ok)}.b-breve{background:var(--warnbg);color:var(--warn)}.b-conferir{background:var(--gray);color:var(--mut)}
+.sub{color:var(--mut);font-size:.9rem;margin:.3rem 0}.sal{font-size:1.5rem;font-weight:700;margin:.3rem 0}
+.prazo{font-weight:600}.prazo.u{color:var(--warn)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .9rem;margin:.5rem 0 0;font-size:.92rem}dt{color:var(--mut)}dd{margin:0}
+.vazio{color:var(--mut);padding:1rem 0}
 </style></head><body>
-<h1>Meus concursos</h1><p id="up">Carregando…</p><nav id="f"></nav><main id="l"></main>
+<header><h1>Radar Concursos</h1><span class="on" id="on">Online</span></header>
+<p id="up">Carregando…</p>
+<section class="kpis" id="k"></section>
+<div class="lbl">Área</div><div class="grp" id="fa"></div>
+<div class="lbl">Estado</div><div class="grp" id="fe"></div>
+<h2 id="t">Concursos monitorados</h2><main id="l"></main>
 <script>
-const br=d=>d?d.split("-").reverse().join("/"):"não informada";
-const money=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"não informado";
-let all=[],cat="Todos";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const D=s=>s?new Date(s+"T00:00:00"):null;
+const br=s=>s?s.split("-").reverse().join("/"):"não informada";
+const brl=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}):"Salário não informado";
+let all=[],st="todos",ar="Todas",uf="Todos";
+function prep(c){const i=D(c.insc_ini),f=D(c.insc_fim);
+  c.uf=/\bMG\b|Minas Gerais/.test(c.titulo)?"MG":"Nacional";
+  c.dias=f?Math.round((f-hoje)/864e5):null;
+  c.s=f&&f<hoje?"fechado":(i&&i>hoje)?"breve":f?"aberto":"conferir";return c}
+const ordem={aberto:0,breve:1,conferir:2};
+function ok(c,ignoraSt){return (ignoraSt||st=="todos"||(st=="urgente"?(c.s=="aberto"&&c.dias<=7):c.s==st))&&(ar=="Todas"||c.categoria==ar)&&(uf=="Todos"||c.uf==uf)}
+function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button aria-pressed="${v==cur}">${esc(v)}</button>`).join("");
+  el.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{fn(vals[i]);draw()})}
 function draw(){
-  const cats=["Todos",...new Set(all.map(c=>c.categoria))];
-  f.innerHTML=cats.map(c=>`<button aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("");
-  f.querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});
-  const rows=all.filter(c=>cat=="Todos"||c.categoria==cat);
-  l.innerHTML=rows.length?rows.map(c=>`<article><h2><a href="${c.link}" target="_blank" rel="noopener">${c.titulo}</a></h2>
-  <span class="st ${c.status=="inscrições abertas"?"":"p"}">${c.status}</span> · ${c.categoria}
-  <dl><dt>Salário</dt><dd>${money(c.salario)}</dd><dt>Inscrições</dt><dd>${br(c.insc_ini)} a ${br(c.insc_fim)}</dd>
-  <dt>Prova</dt><dd>${br(c.prova)}</dd><dt>Vagas</dt><dd>${c.vagas||"não informado"}</dd>
-  <dt>Benefícios</dt><dd>${c.beneficios.join(", ")||"não informado"}</dd>
-  ${c.qualquer_curso?"<dt>Formação</dt><dd>Aceita qualquer curso superior</dd>":""}</dl></article>`).join(""):"<p>Nenhum concurso aberto dentro dos seus critérios agora.</p>";
+  const n=f=>all.filter(f).length;
+  const K=[["todos","Concursos monitorados",n(c=>ok(c,true)),""],["aberto","Inscrições abertas",n(c=>c.s=="aberto"&&ok(c,true)),"g"],
+   ["urgente","Encerram em 7 dias",n(c=>c.s=="aberto"&&c.dias<=7&&ok(c,true)),"a"],["breve","Edital publicado",n(c=>c.s=="breve"&&ok(c,true)),""]];
+  k.innerHTML=K.map(x=>`<button class="kpi ${x[3]}" aria-pressed="${st==x[0]}" data-s="${x[0]}"><b>${x[2]}</b><span>${x[1]}</span></button>`).join("");
+  k.querySelectorAll("button").forEach(b=>b.onclick=()=>{st=(st==b.dataset.s&&st!="todos")?"todos":b.dataset.s;draw()});
+  chips(fa,["Todas",...new Set(all.map(c=>c.categoria))],ar,v=>ar=v);
+  chips(fe,["Todos","MG","Nacional"],uf,v=>uf=v);
+  t.textContent={todos:"Concursos monitorados",aberto:"Só inscrições abertas",urgente:"Encerram em até 7 dias",breve:"Edital publicado (inscrições ainda não abriram)"}[st];
+  const rows=all.filter(c=>ok(c));
+  l.innerHTML=rows.length?rows.map(c=>{
+    const bad=c.s=="aberto"?"Inscrições abertas":c.s=="breve"?"Edital publicado":"Conferir datas";
+    const pz=c.s=="aberto"?`<span class="prazo ${c.dias<=7?"u":""}">${c.dias==0?"encerra hoje":c.dias==1?"encerra amanhã":"encerra em "+c.dias+" dias"}</span>`:"";
+    return `<article><div class="top"><h3><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.titulo)}</a></h3><span class="badge b-${c.s}">${bad}</span></div>
+    <div class="sub">${esc(c.categoria)} · ${c.uf}</div><div class="sal">${brl(c.salario)}</div>
+    <div class="sub" style="margin-top:-.2rem">maior salário do edital</div>
+    <dl><dt>Inscrições</dt><dd>${br(c.insc_ini)} a ${br(c.insc_fim)} ${pz}</dd><dt>Prova</dt><dd>${br(c.prova)}</dd>
+    <dt>Vagas</dt><dd>${esc(c.vagas)||"não informado"}</dd><dt>Benefícios</dt><dd>${c.beneficios.map(esc).join(", ")||"não informado"}</dd>
+    ${c.qualquer_curso?"<dt>Formação</dt><dd>Aceita qualquer curso superior</dd>":""}</dl></article>`}).join(""):'<p class="vazio">Nenhum concurso com esses filtros agora.</p>';
 }
-fetch("data/concursos.json").then(r=>r.json()).then(d=>{all=d.concursos;
+fetch("data/concursos.json").then(r=>r.json()).then(d=>{
+  all=d.concursos.map(prep).filter(c=>c.s=="aberto"||c.s=="breve").sort((a,b)=>ordem[a.s]-ordem[b.s]||(a.dias??999)-(b.dias??999));
   up.textContent="Atualizado em "+new Date(d.atualizado).toLocaleString("pt-BR");draw()})
- .catch(()=>up.textContent="Ainda sem dados. Rode o workflow uma vez no GitHub Actions.");
+ .catch(()=>{up.textContent="Ainda sem dados. Rode o workflow no GitHub Actions.";on.textContent="Sem dados"});
 </script></body></html>

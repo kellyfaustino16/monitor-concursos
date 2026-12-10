@@ -23,7 +23,8 @@ def coletar():
         try:
             if f["tipo"] == "rss":
                 for e in feedparser.parse(get(f["url"]).content).entries[:60]:
-                    itens[e.link] = {"titulo": e.title, "link": e.link, "resumo": e.get("summary", "")}
+                    pub = dt.datetime(*e.published_parsed[:6]).isoformat() if e.get("published_parsed") else ""
+                    itens[e.link] = {"titulo": e.title, "link": e.link, "resumo": e.get("summary", ""), "pub": pub}
             else:
                 s = BeautifulSoup(get(f["url"]).text, "html.parser")
                 for a in s.find_all("a", href=re.compile(f["link_regex"])):
@@ -92,8 +93,9 @@ def extrair(it):
     if re.search(r"(n[ií]veis?|ensino)[^.]{0,80}m[eé]dio|n[ií]vel m[eé]dio", low): niv.append("medio")
     if re.search(r"(n[ií]veis?|ensino)[^.]{0,80}superior|n[ií]vel superior|ensino superior|gradua[cç][aã]o", low): niv.append("superior")
     vagas = re.search(r"(\d[\d\.]*)\s+vagas?", t, re.I)
+    ed = re.search(r"edital\s*(?:n[ºo°\.]*\s*)?(\d{1,4})\s*/\s*(\d{4})", t, re.I)
     it.update(
-        low=low, niveis=niv, nivel=" e ".join(niv) or "não identificado",
+        low=low, edital=f"{ed.group(1)}/{ed.group(2)}" if ed else None, niveis=niv, nivel=" e ".join(niv) or "não identificado",
         salario=max(sal) if sal else None,
         insc_ini=ini.isoformat() if ini else None, insc_fim=fim.isoformat() if fim else None,
         prova=prova.isoformat() if prova else None,
@@ -141,21 +143,55 @@ def telegram(texto):
     requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
                   data={"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": True})
 
+UFS = set(CFG["estados_excluir"]) | {"MG"}
+
+def chave(titulo):
+    """Identifica o concurso (órgão + UF) para juntar várias matérias sobre ele."""
+    t = re.sub(r"^(novo\s+)?(concurso|processo seletivo|edital)(\s+p[úu]blico)?(\s+(do|da|de|dos|das))?\s+", "", titulo.strip(), flags=re.I)
+    w = t.split()
+    for n, p in enumerate(w):
+        if p.strip(",:;.") in UFS:
+            return re.sub(r"\W+", " ", " ".join(w[:n + 1]).lower()).strip()
+    for p in w:
+        if p.isupper() and len(p.strip(",:;.")) >= 3:
+            return p.strip(",:;.").lower()
+    nome = []
+    for p in w[:5]:
+        if p[0].isupper() or (nome and p.lower() in ("de", "da", "do", "dos", "das", "e")): nome.append(p)
+        else: break
+    return re.sub(r"\W+", " ", " ".join(nome or w[:2]).lower()).strip()
+
 def main():
-    antigos = {i["link"]: i for i in json.load(open(DATA))["concursos"]} if os.path.exists(DATA) else {}
+    antigos = {i.get("chave", i["link"]): i for i in json.load(open(DATA))["concursos"]} if os.path.exists(DATA) else {}
+    brutos = coletar()
+    print("Itens coletados:", len(brutos))
+    grupos = {}
+    for it in brutos:
+        if outro_estado(it["titulo"]):
+            print("DESCARTADO (outro estado):", it["titulo"]); continue
+        grupos.setdefault(chave(it["titulo"]), []).append(it)
     final = []
-    for it in coletar():
-        if outro_estado(it["titulo"]): continue
-        try: it = extrair(it)
-        except Exception as ex: print("Falha", it["link"], ex); continue
-        it["categoria"], it["status"] = categoria(it), status(it)
-        if not it["categoria"] or it["status"] == "encerrado": continue
-        del it["low"]
-        it["assinatura"] = hashlib.md5(json.dumps([it[k] for k in ("status", "insc_ini", "insc_fim", "prova", "salario")]).encode()).hexdigest()
-        ant = antigos.get(it["link"])
-        if not ant or ant["assinatura"] != it["assinatura"]:
-            telegram(msg(it, novo=not ant))
-        final.append(it)
+    for k, itens in grupos.items():
+        itens.sort(key=lambda i: i.get("pub", ""), reverse=True)  # mais recente primeiro
+        vistos = {}
+        for it in itens[:8]:
+            try: it = extrair(it)
+            except Exception as ex: print("Falha", it["link"], ex); continue
+            it["categoria"], it["status"] = categoria(it), status(it)
+            if not (it["categoria"] and it["status"] in ("inscrições abertas", "edital publicado")):
+                print("DESCARTADO:", it["status"], "| categoria", it["categoria"], "| salario", it["salario"], "|", it["titulo"]); continue
+            sub = it["edital"] or it["insc_ini"] or it["insc_fim"]
+            if sub in vistos: continue          # matéria mais antiga do mesmo edital
+            vistos[sub] = it
+        for sub, it in vistos.items():
+            ck = f"{k}|{sub}"
+            del it["low"]; it["chave"] = ck
+            it["assinatura"] = hashlib.md5(json.dumps([it[x] for x in ("status", "insc_ini", "insc_fim", "prova", "salario")]).encode()).hexdigest()
+            ant = antigos.get(ck)
+            if not ant or ant["assinatura"] != it["assinatura"]:
+                telegram(msg(it, novo=not ant))
+            final.append(it)
+    print("Aprovados:", len(final))
     final.sort(key=lambda i: i["insc_fim"] or "9999")
     json.dump({"atualizado": dt.datetime.now().isoformat(timespec="minutes"), "concursos": final},
               open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
