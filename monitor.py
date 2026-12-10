@@ -7,7 +7,9 @@ H = {"User-Agent": "Mozilla/5.0 (monitor-concursos pessoal)"}
 DATA = "data/concursos.json"
 
 def get(url):
-    return requests.get(url, headers=H, timeout=30)
+    r = requests.get(url, headers=H, timeout=30)
+    r.raise_for_status()
+    return r
 
 def coletar():
     itens = {}
