@@ -96,25 +96,32 @@ def msg(it, novo):
 
 def telegram(texto):
     tok, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    if not tok: print(texto); return
-    requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                  data={"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": True})
+    if not tok or not chat:
+        print("Telegram não configurado (token ou chat id vazio)"); print(texto); return
+    r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                      data={"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": True})
+    print("Telegram:", r.status_code)
 
 def main():
     antigos = {i["link"]: i for i in json.load(open(DATA))["concursos"]} if os.path.exists(DATA) else {}
+    brutos = coletar()
+    print("Itens coletados:", len(brutos))
     final = []
-    for it in coletar():
-        if outro_estado(it["titulo"]): continue
+    for it in brutos:
+        if outro_estado(it["titulo"]):
+            print("DESCARTADO (outro estado):", it["titulo"]); continue
         try: it = extrair(it)
         except Exception as ex: print("Falha", it["link"], ex); continue
         it["categoria"], it["status"] = categoria(it), status(it)
-        if not it["categoria"] or it["status"] == "encerrado": continue
+        if not it["categoria"] or it["status"] == "encerrado":
+            print("DESCARTADO:", it["status"], "| nivel", it["nivel"], "| salario", it["salario"], "|", it["titulo"]); continue
         del it["low"]
         it["assinatura"] = hashlib.md5(json.dumps([it[k] for k in ("status", "insc_ini", "insc_fim", "prova", "salario")]).encode()).hexdigest()
         ant = antigos.get(it["link"])
         if not ant or ant["assinatura"] != it["assinatura"]:
             telegram(msg(it, novo=not ant))
         final.append(it)
+    print("Aprovados:", len(final))
     final.sort(key=lambda i: i["insc_fim"] or "9999")
     json.dump({"atualizado": dt.datetime.now().isoformat(timespec="minutes"), "concursos": final},
               open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
