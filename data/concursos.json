@@ -1,4 +1,231 @@
 {
- "atualizado": "2026-12-10T22:21",
- "concursos": []
+ "atualizado": "2026-12-10T22:28",
+ "concursos": [
+  {
+   "titulo": "Prefeitura Municipal de Leandro Ferreira MG abre concurso para cadastro de reserva em cinco cargos",
+   "link": "https://folha.qconcursos.com/n/prefeitura-municipal-de-leandro-ferreira-mg-abre-concurso-para-cadastro-de-reserva-em-cinco-cargos",
+   "resumo": "Inscrições para concurso da Prefeitura de Leandro Ferreira vão de 5 a 14 de dezembro de 2026 com salários de até R$7.159.",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivel": "medio e superior",
+   "salario": 7159.39,
+   "insc_ini": "2026-12-05",
+   "insc_fim": "2026-12-14",
+   "prova": "2027-01-06",
+   "vagas": null,
+   "beneficios": [],
+   "qualquer_curso": false,
+   "categoria": "Nível médio",
+   "status": "inscrições abertas",
+   "assinatura": "0ee15fd73c4b42aecbf1d4de9c906e3a"
+  },
+  {
+   "titulo": "Concursos abertos nesta 2ª semana de dezembro somam 17 mil vagas",
+   "link": "https://folha.qconcursos.com/n/concursos-publicos-abertos",
+   "resumo": "Segunda semana de dezembro inicia com 17 mil vagas em concursos abertos no país. Acompanhe as oportunidades que contam com ganhos até R$19 mil.",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivel": "medio e superior",
+   "salario": 19505.66,
+   "insc_ini": "2026-11-12",
+   "insc_fim": "2026-12-14",
+   "prova": "2027-01-17",
+   "vagas": "17.269",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "categoria": "Nível médio",
+   "status": "inscrições abertas",
+   "assinatura": "66e07df91fe92c4f58d51e697125844d"
+  },
+  {
+   "titulo": "Prefeitura de Vespasiano MG publica concurso para formação de cadastro de reserva na Educação",
+   "link": "https://folha.qconcursos.com/n/prefeitura-de-vespasiano-mg-publica-concurso-para-formacao-de-cadastro-de-reserva-na-educacao",
+   "resumo": "Seleção oferece cargos de níveis fundamental, médio e superior com salários de até R$ 3.162. Inscrições de 14 a 16 de dezembro de 2026.",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivel": "medio e superior",
+   "salario": 3162.73,
+   "insc_ini": "2026-12-14",
+   "insc_fim": "2026-12-16",
+   "prova": null,
+   "vagas": null,
+   "beneficios": [],
+   "qualquer_curso": false,
+   "categoria": "Nível médio",
+   "status": "edital publicado",
+   "assinatura": "1b22ad7dd4d174af9426c3ef9e21f239"
+  },
+  {
+   "titulo": "Prefeitura de Barão de Cocais MG publica concurso com 165 vagas temporárias",
+   "link": "https://folha.qconcursos.com/n/prefeitura-de-barao-de-cocais-mg-publica-concurso-com-165-vagas-temporarias",
+   "resumo": "Processo seletivo oferece oportunidades para diversas áreas, com inscrições de 7 a 17 de dezembro de 2026.",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivel": "medio e superior",
+   "salario": 8316.98,
+   "insc_ini": "2026-12-07",
+   "insc_fim": "2026-12-17",
+   "prova": "2027-01-10",
+   "vagas": "165",
+   "beneficios": [
+    "adicional"
+   ],
+   "qualquer_curso": false,
+   "categoria": "Nível médio",
+   "status": "inscrições abertas",
+   "assinatura": "007b9caf2263bb0164416cb14aab61f0"
+  },
+  {
+   "titulo": "Censo dos Concursos traça o perfil do concurseiro em 2026; veja",
+   "link": "https://folha.qconcursos.com/n/censo-dos-concursos-2026-perfil-do-concurseiro",
+   "resumo": "Censo dos Concursos 2026 revela perfil do concurseiro brasileiro, com dados sobre idade, renda, escolaridade, trabalho, preparação e aprovação. Veja!",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivel": "medio e superior",
+   "salario": 4863.0,
+   "insc_ini": null,
+   "insc_fim": null,
+   "prova": null,
+   "vagas": null,
+   "beneficios": [],
+   "qualquer_curso": false,
+   "categoria": "Nível médio",
+   "status": "conferir datas",
+   "assinatura": "f3ebd8636a7f2bf6616c23ba4eb22cfb"
+  },
+  {
+   "titulo": "Concurso TRT MG avança e tem banca prevista para março de 2027",
+   "link": "https://folha.qconcursos.com/n/concurso-trt-mg-grupo-de-trabalho-e-previsao-banca-2027",
+   "resumo": "Com novos avanços nos preparativos, concurso TRT MG tem previsão de contratação da banca em março de 2027. Veja detalhes!",
+   "niveis": [
+    "superior"
+   ],
+   "nivel": "superior",
+   "salario": 16040.88,
+   "insc_ini": null,
+   "insc_fim": null,
+   "prova": null,
+   "vagas": null,
+   "beneficios": [
+    "gratificação"
+   ],
+   "qualquer_curso": false,
+   "categoria": "TI",
+   "status": "conferir datas",
+   "assinatura": "ecfe3b097099935a679d93ddc3d8d40c"
+  },
+  {
+   "titulo": "Concurso Unificado MG tem banca contratada para a área Ambiental",
+   "link": "https://folha.qconcursos.com/n/concurso-unificado-mg-banca-contratada-2026",
+   "resumo": "Foi contratada a banca que cuidará do concurso Unificado MG, que contará com 306 vagas para a área Ambiental. Veja!",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivel": "medio e superior",
+   "salario": 4551.1,
+   "insc_ini": null,
+   "insc_fim": null,
+   "prova": null,
+   "vagas": "306",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "categoria": "Nível médio",
+   "status": "conferir datas",
+   "assinatura": "aff014210c4fbb6104125fcfbca41692"
+  },
+  {
+   "titulo": "Concurso FMC Belo Horizonte MG tem banca contratada; veja cargos!",
+   "link": "https://folha.qconcursos.com/n/concurso-fmc-belo-horizonte-mg-banca-contratada",
+   "resumo": "O novo concurso FMC Belo Horizonte MG terá vagas para nível superior. Banca é contratada e edital está iminente!",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivel": "medio e superior",
+   "salario": 6237.83,
+   "insc_ini": null,
+   "insc_fim": null,
+   "prova": null,
+   "vagas": "16",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "categoria": "Nível médio",
+   "status": "conferir datas",
+   "assinatura": "45eeb7fbda3f47610fa02903c0027ec5"
+  },
+  {
+   "titulo": "Concurso TRT MG tem autorização publicada e comissão formada",
+   "link": "https://folha.qconcursos.com/n/concurso-trt-mg-comissao-autorizacao-2026",
+   "resumo": "Com a formação da comissão, novo concurso TRT MG pode definir cargos e banca organizadora. Veja as próximas etapas!",
+   "niveis": [
+    "superior"
+   ],
+   "nivel": "superior",
+   "salario": 16040.88,
+   "insc_ini": null,
+   "insc_fim": null,
+   "prova": null,
+   "vagas": null,
+   "beneficios": [
+    "gratificação"
+   ],
+   "qualquer_curso": false,
+   "categoria": "TI",
+   "status": "conferir datas",
+   "assinatura": "ecfe3b097099935a679d93ddc3d8d40c"
+  },
+  {
+   "titulo": "Novo concurso TRT MG é autorizado pelo Órgão Especial; veja",
+   "link": "https://folha.qconcursos.com/n/concurso-trt-mg-autorizado-2026",
+   "resumo": "Órgão Especial do Tribunal Regional do Trabalho de Minas Gerais autoriza a realização do novo concurso TRT MG em 2027. Confira!",
+   "niveis": [
+    "superior"
+   ],
+   "nivel": "superior",
+   "salario": 16040.88,
+   "insc_ini": null,
+   "insc_fim": null,
+   "prova": null,
+   "vagas": "2.042",
+   "beneficios": [
+    "gratificação"
+   ],
+   "qualquer_curso": false,
+   "categoria": "TI",
+   "status": "conferir datas",
+   "assinatura": "ecfe3b097099935a679d93ddc3d8d40c"
+  },
+  {
+   "titulo": "A 4 meses do fim da validade, novo concurso TRT MG é avaliado",
+   "link": "https://folha.qconcursos.com/n/novo-concurso-trt-mg-e-avaliado",
+   "resumo": "Próximo do término da validade, tribunal confirma estudos para um novo concurso TRT MG de servidores. Confira!",
+   "niveis": [
+    "superior"
+   ],
+   "nivel": "superior",
+   "salario": 16040.88,
+   "insc_ini": null,
+   "insc_fim": null,
+   "prova": null,
+   "vagas": "2.042",
+   "beneficios": [
+    "gratificação"
+   ],
+   "qualquer_curso": false,
+   "categoria": "TI",
+   "status": "conferir datas",
+   "assinatura": "ecfe3b097099935a679d93ddc3d8d40c"
+  }
+ ]
 }
