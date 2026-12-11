@@ -1,99 +1,771 @@
 {
- "atualizado": "2026-12-11T10:46",
+ "atualizado": "2026-12-11T12:20",
  "concursos": [
   {
-   "titulo": "Prefeitura Municipal de Leandro Ferreira MG abre concurso para cadastro de reserva em cinco cargos",
-   "link": "https://folha.qconcursos.com/n/prefeitura-municipal-de-leandro-ferreira-mg-abre-concurso-para-cadastro-de-reserva-em-cinco-cargos",
-   "resumo": "Inscrições para concurso da Prefeitura de Leandro Ferreira vão de 5 a 14 de dezembro de 2026 com salários de até R$7.159.",
-   "pub": "2026-12-07T19:12:31",
-   "edital": "007/2026",
-   "niveis": [
-    "medio",
-    "superior"
+   "titulo": "Processo Seletivo Prefeitura São Tomás de Aquino-MG 2026: Saiu edital",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/processo-seletivo-prefeitura-sao-tomas-de-aquino-mg-94194",
+   "uf": "MG",
+   "nivel": "Médio, Técnico e Superior",
+   "lista_fim": "2026-12-11",
+   "lista_sal": 4978.6,
+   "estruturado": true,
+   "insc_ini": "2026-11-24",
+   "insc_fim": "2026-12-11",
+   "prova": null,
+   "vagas": "17",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
    ],
-   "nivel": "medio e superior",
-   "salario": 7159.39,
-   "insc_ini": "2026-12-05",
-   "insc_fim": "2026-12-14",
-   "prova": "2027-01-06",
-   "vagas": null,
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 4978.6,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
    "beneficios": [],
    "qualquer_curso": false,
-   "categoria": "Nível médio",
    "status": "inscrições abertas",
-   "chave": "prefeitura municipal de leandro ferreira mg|007/2026",
-   "assinatura": "0ee15fd73c4b42aecbf1d4de9c906e3a"
+   "assinatura": "11f052335d9ba485f43b23a71ac09b05"
   },
   {
-   "titulo": "Concursos abertos nesta 2ª semana de dezembro somam 17 mil vagas",
-   "link": "https://folha.qconcursos.com/n/concursos-publicos-abertos",
-   "resumo": "Segunda semana de dezembro inicia com 17 mil vagas em concursos abertos no país. Acompanhe as oportunidades que contam com ganhos até R$19 mil.",
-   "pub": "2026-12-07T14:16:35",
-   "edital": null,
-   "niveis": [
-    "medio",
-    "superior"
-   ],
-   "nivel": "medio e superior",
-   "salario": 19505.66,
-   "insc_ini": "2026-11-12",
-   "insc_fim": "2026-12-14",
-   "prova": "2027-01-17",
-   "vagas": "17.269",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "categoria": "Nível médio",
-   "status": "inscrições abertas",
-   "chave": "concursos|2026-11-12",
-   "assinatura": "66e07df91fe92c4f58d51e697125844d"
-  },
-  {
-   "titulo": "Prefeitura de Vespasiano MG publica concurso para formação de cadastro de reserva na Educação",
-   "link": "https://folha.qconcursos.com/n/prefeitura-de-vespasiano-mg-publica-concurso-para-formacao-de-cadastro-de-reserva-na-educacao",
-   "resumo": "Seleção oferece cargos de níveis fundamental, médio e superior com salários de até R$ 3.162. Inscrições de 14 a 16 de dezembro de 2026.",
-   "pub": "2026-12-07T16:34:37",
-   "edital": "007/2026",
-   "niveis": [
-    "medio",
-    "superior"
-   ],
-   "nivel": "medio e superior",
-   "salario": 3162.73,
-   "insc_ini": "2026-12-14",
-   "insc_fim": "2026-12-16",
+   "titulo": "Prefeitura de Piranguçu-MG abre edital com vagas de até R$ 13.951",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-pirangucu-mg-abre-edital-com-vagas-13-951-95232",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio e Superior",
+   "lista_fim": "2026-12-15",
+   "lista_sal": 13951.64,
+   "estruturado": true,
+   "insc_ini": "2026-12-04",
+   "insc_fim": "2026-12-15",
    "prova": null,
    "vagas": null,
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 13951.64,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
    "beneficios": [],
    "qualquer_curso": false,
-   "categoria": "Nível médio",
-   "status": "edital publicado",
-   "chave": "prefeitura de vespasiano mg|007/2026",
-   "assinatura": "1b22ad7dd4d174af9426c3ef9e21f239"
+   "status": "inscrições abertas",
+   "assinatura": "55f187c053b6975126336a79c9fac1d2"
   },
   {
-   "titulo": "Prefeitura de Barão de Cocais MG publica concurso com 165 vagas temporárias",
-   "link": "https://folha.qconcursos.com/n/prefeitura-de-barao-de-cocais-mg-publica-concurso-com-165-vagas-temporarias",
-   "resumo": "Processo seletivo oferece oportunidades para diversas áreas, com inscrições de 7 a 17 de dezembro de 2026.",
-   "pub": "2026-12-07T17:16:30",
-   "edital": "04/2026",
-   "niveis": [
-    "medio",
-    "superior"
+   "titulo": "Edital de Alvinópolis-MG 2026 abre concurso com 172 vagas de até R$ 17.954",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/edital-de-alvinopolis-mg-2026-abre-concurso-com-172-vagas-17-954-93204",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2026-12-15",
+   "lista_sal": 17954.23,
+   "estruturado": true,
+   "insc_ini": "2026-11-16",
+   "insc_fim": "2026-12-15",
+   "prova": "2027-01-24",
+   "vagas": "172",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
    ],
-   "nivel": "medio e superior",
-   "salario": 8316.98,
-   "insc_ini": "2026-12-07",
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 17954.23,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "5acfa5082b936d4ea1c877b78b48f7fb"
+  },
+  {
+   "titulo": "Edital Carmo da Cachoeira-MG: Prefeitura abre vagas na saúde",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/edital-carmo-da-cachoeira-mg-prefeitura-abre-vagas-na-saude-93267",
+   "uf": "MG",
+   "nivel": "Médio",
+   "lista_fim": "2026-12-17",
+   "lista_sal": 3242.0,
+   "estruturado": true,
+   "insc_ini": "2026-11-17",
    "insc_fim": "2026-12-17",
-   "prova": "2027-01-10",
-   "vagas": "165",
+   "prova": "2027-01-17",
+   "vagas": "2",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Agente Comunitário de Saúde - ACS - PSF 1",
+     "requisito": "Ensino médio completo, curso de formação inicial com carga horária mínima de 40 horas e residir na área da comunidade em que atuar desde a data da publicação do edital.",
+     "salario": 3242.0,
+     "vagas": "Cadastro de Reserva (CR)"
+    },
+    {
+     "categoria": "Nível médio",
+     "cargo": "Agente Comunitário de Saúde - ACS - PSF 2",
+     "requisito": "Ensino médio completo, curso de formação inicial com carga horária mínima de 40 horas e residir na área da comunidade em que atuar desde a data da publicação do edital.",
+     "salario": 3242.0,
+     "vagas": "1 + Cadastro de Reserva (CR)"
+    },
+    {
+     "categoria": "Nível médio",
+     "cargo": "Agente Comunitário de Saúde - ACS - PSF 3",
+     "requisito": "Ensino médio completo, curso de formação inicial com carga horária mínima de 40 horas e residir na área da comunidade em que atuar desde a data da publicação do edital.",
+     "salario": 3242.0,
+     "vagas": "Cadastro de Reserva (CR)"
+    },
+    {
+     "categoria": "Nível médio",
+     "cargo": "Agente Comunitário de Saúde - ACS - Rural",
+     "requisito": "Ensino médio completo, curso de formação inicial com carga horária mínima de 40 horas e residir na área da comunidade em que atuar desde a data da publicação do edital.",
+     "salario": 3242.0,
+     "vagas": "Cadastro de Reserva (CR)"
+    },
+    {
+     "categoria": "Nível médio",
+     "cargo": "Agente de Combate a Endemias",
+     "requisito": "Ensino médio completo e curso de formação inicial com carga horária mínima de 40 horas.",
+     "salario": 3242.0,
+     "vagas": "1 + Cadastro de Reserva (CR)"
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3242.0,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "7b0a743a4d0d5aaf26b4ee63b0b8dc04"
+  },
+  {
+   "titulo": "Concurso Prefeitura Munhoz-MG 2026: Edital é divulgado",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-munhoz-mg-2026-edital-e-divulgado-93509",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2026-12-22",
+   "lista_sal": 1621.0,
+   "estruturado": true,
+   "insc_ini": "2026-11-23",
+   "insc_fim": "2026-12-22",
+   "prova": "2027-01-24",
+   "vagas": "6",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 1621.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "b69c39d153087f2c478986b7ad086f94"
+  },
+  {
+   "titulo": "Concurso Hospital Municipal Dr. Gil Alves-MG 2026: Sai edital com 183 vagas",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-hospital-municipal-dr-gil-alves-mg-2026-sai-edital-com-183-vagas-93410",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2026-12-28",
+   "lista_sal": 7950.0,
+   "estruturado": true,
+   "insc_ini": "2026-11-27",
+   "insc_fim": "2026-12-28",
+   "prova": "2027-01-31",
+   "vagas": "183",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 7950.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "b5b71c4dc0e46e01f816a8915627f73b"
+  },
+  {
+   "titulo": "Prefeitura de São Pedro da União-MG lança edital com 29 vagas de até R$ 17,6 mil",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-sao-pedro-da-uniao-mg-edital-29-vagas-17-6-mil-93278",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2026-12-28",
+   "lista_sal": 17612.87,
+   "estruturado": true,
+   "insc_ini": "2026-11-28",
+   "insc_fim": "2026-12-28",
+   "prova": "2027-01-17",
+   "vagas": "29",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta",
+     "requisito": "Curso superior em Fisioterapia e registro no conselho competente",
+     "salario": 4079.58,
+     "vagas": "01"
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 4079.58,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "079564ae118f4a97350ec37716fe8d73"
+  },
+  {
+   "titulo": "UFMG abre concurso para Professor de Biofísica com inicial de R$ 13,7 mil",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/ufmg-abre-concurso-para-professor-de-biofisica-com-inicial-de-r-13-7-mil-92936",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2026-12-29",
+   "lista_sal": 13753.96,
+   "estruturado": true,
+   "insc_ini": "2026-08-31",
+   "insc_fim": "2026-12-29",
+   "prova": null,
+   "vagas": "1",
+   "cargos": [
+    {
+     "categoria": "Biologia",
+     "cargo": "Ciências biológicas (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Biologia"
+   ],
+   "categoria": "Biologia",
+   "salario": 13753.96,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
    "beneficios": [
-    "adicional"
+    "auxílio-alimentação",
+    "auxílio-transporte"
    ],
    "qualquer_curso": false,
-   "categoria": "Nível médio",
    "status": "inscrições abertas",
-   "chave": "prefeitura de barão de cocais mg|04/2026",
-   "assinatura": "007b9caf2263bb0164416cb14aab61f0"
+   "assinatura": "62527d9e011ebb14d08061aedcf3fdee"
+  },
+  {
+   "titulo": "Concurso Prefeitura de Patis-MG 2026: Sai edital com 154 vagas",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-patis-mg-2026-sai-edital-com-154-vagas-93581",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2026-12-30",
+   "lista_sal": 13500.0,
+   "estruturado": true,
+   "insc_ini": "2026-12-03",
+   "insc_fim": "2026-12-30",
+   "prova": "2027-01-31",
+   "vagas": "154",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 13500.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "9d81e5fe8e780f7d4080d838b545f94d"
+  },
+  {
+   "titulo": "Prefeitura de Salto da Divisa-MG abre 21 vagas na Saúde; veja edital",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-salto-da-divisa-mg-abre-21-vagas-para-agente-de-saude-e-endemias-93681",
+   "uf": "MG",
+   "nivel": "Médio",
+   "lista_fim": "2027-01-04",
+   "lista_sal": 3242.0,
+   "estruturado": true,
+   "insc_ini": "2026-12-01",
+   "insc_fim": "2027-01-04",
+   "prova": "2027-01-31",
+   "vagas": "21",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Prefeitura de Salto da Divisa-MG abre 21 vagas na Saúde; veja edital",
+     "requisito": "Médio",
+     "salario": 3242.0,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3242.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "adicional",
+    "insalubridade"
+   ],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "0179e456137c5ae91e3ec6df11e95146"
+  },
+  {
+   "titulo": "Edital Luislândia-MG 2027: Prefeitura abre concurso com mais de 80 vagas",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/edital-luislandia-mg-2027-prefeitura-abre-concurso-de-80-vagas-93732",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-01-06",
+   "lista_sal": 10000.0,
+   "estruturado": true,
+   "insc_ini": "2026-12-10",
+   "insc_fim": "2027-01-06",
+   "prova": "2027-01-31",
+   "vagas": "88",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta I",
+     "requisito": "Superior + registro no Conselho Regional",
+     "salario": 2406.6,
+     "vagas": "CR"
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 2406.6,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "69b7b46491bce4813e06ceb7ae71450b"
+  },
+  {
+   "titulo": "Concurso Prefeitura de Santa Luzia-MG lança edital com 454 vagas",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-santa-luzia-mg-edital-454-vagas-93679",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-01-15",
+   "lista_sal": 8628.87,
+   "estruturado": true,
+   "insc_ini": "2026-12-17",
+   "insc_fim": "2027-01-15",
+   "prova": "2027-03-14",
+   "vagas": "454",
+   "cargos": [
+    {
+     "categoria": "Biologia",
+     "cargo": "Biólogo",
+     "requisito": "Nível superior completo",
+     "salario": null,
+     "vagas": "1"
+    },
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta",
+     "requisito": "Nível superior completo",
+     "salario": null,
+     "vagas": "12"
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Biologia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 8628.87,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "b3a58406ed431d498caf2f727d54991a"
+  },
+  {
+   "titulo": "Concurso Prefeitura de Lagoa Santa-MG: Edital tem 79 vagas de até R$ 8,8 mil",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-lagoa-santa-mg-edital-79-vagas-8-8-mil-93713",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-01-18",
+   "lista_sal": 8860.79,
+   "estruturado": true,
+   "insc_ini": "2026-12-16",
+   "insc_fim": "2027-01-18",
+   "prova": "2027-02-21",
+   "vagas": "79",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    },
+    {
+     "categoria": "Biologia",
+     "cargo": "Biólogo (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Biologia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 8860.79,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "1563101c2d88edac0f6777ce68189f2a"
+  },
+  {
+   "titulo": "Concurso Prefeitura de Paraguaçu-MG abre 100 vagas de até R$ 20 mil",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-paraguacu-mg-abre-100-vagas-20-mil-93836",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio e Superior",
+   "lista_fim": "2027-01-19",
+   "lista_sal": 20128.27,
+   "estruturado": true,
+   "insc_ini": "2026-12-20",
+   "insc_fim": "2027-01-19",
+   "prova": "2027-02-28",
+   "vagas": "100",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Técnico de Enfermagem (ESF)",
+     "requisito": "Médio profissionalizante ou médio + curso técnico e registro no COREN",
+     "salario": 3364.37,
+     "vagas": "19"
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3364.37,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "a8fee12f75c482aaf940ac7138000df6"
+  },
+  {
+   "titulo": "Edital Santana dos Montes-MG 2026: Prefeitura abre concurso com vagas de até R$ 20.418",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/edital-santana-dos-montes-mg-2026-prefeitura-concurso-94092",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-01-21",
+   "lista_sal": 20418.44,
+   "estruturado": true,
+   "insc_ini": "2026-12-23",
+   "insc_fim": "2027-01-21",
+   "prova": "2027-02-21",
+   "vagas": "21",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta",
+     "requisito": "Ensino superior e registro no conselho de classe",
+     "salario": 5833.84,
+     "vagas": "1"
+    },
+    {
+     "categoria": "Nível médio",
+     "cargo": "Técnico em Edificação",
+     "requisito": "Ensino médio e curso técnico específico",
+     "salario": 3208.61,
+     "vagas": "1"
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Nível médio"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 5833.84,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "216b58fc950d0f52942c19df02bfee3d"
+  },
+  {
+   "titulo": "Concurso Câmara Jacutinga-MG 2026/2027 é aberto para 3 cargos",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-camara-jacutinga-mg-2026-2027-e-aberto-para-3-cargos-94238",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-02-04",
+   "lista_sal": 8054.31,
+   "estruturado": true,
+   "insc_ini": "2026-12-28",
+   "insc_fim": "2027-02-04",
+   "prova": "2027-03-07",
+   "vagas": "3",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Auxiliar de Secretaria",
+     "requisito": "Ensino médio completo",
+     "salario": 3878.29,
+     "vagas": "3 + cadastro reserva"
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3878.29,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [
+    "auxílio-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "3856a7068419107db77d6022223e02a0"
+  },
+  {
+   "titulo": "Piedade do Rio Grande-MG abre novo edital com seis vagas na saúde",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/piedade-do-rio-grande-mg-abre-novo-edital-94907",
+   "uf": "MG",
+   "nivel": "Médio",
+   "lista_fim": "2027-02-10",
+   "lista_sal": 3242.0,
+   "estruturado": true,
+   "insc_ini": "2027-01-27",
+   "insc_fim": "2027-02-10",
+   "prova": "2027-03-07",
+   "vagas": "6",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Piedade do Rio Grande-MG abre novo edital com seis vagas na saúde",
+     "requisito": "Médio",
+     "salario": 3242.0,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3242.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "56c8a2be4a5d6cf6493b7626f79dff03"
+  },
+  {
+   "titulo": "Concurso Prefeitura de São José do Divino-MG 2027; veja Edital",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-sao-jose-do-divino-mg-2027-94391",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-02-10",
+   "lista_sal": 3242.0,
+   "estruturado": true,
+   "insc_ini": "2027-01-11",
+   "insc_fim": "2027-02-10",
+   "prova": "2027-03-14",
+   "vagas": "64",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 3242.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "903c14c62d4ac4c2e1eb6b6d6e498d64"
+  },
+  {
+   "titulo": "Concurso Prefeitura de Nova Ponte-MG 2027: Sai edital",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-nova-ponte-mg-2027-sai-edital-94763",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2027-02-21",
+   "lista_sal": 2862.85,
+   "estruturado": true,
+   "insc_ini": "2027-01-18",
+   "insc_fim": "2027-02-21",
+   "prova": "2027-03-21",
+   "vagas": "89",
+   "cargos": [
+    {
+     "categoria": "Biologia",
+     "cargo": "Biologia (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Biologia"
+   ],
+   "categoria": "Biologia",
+   "salario": 2862.85,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "f100a5cf20fded8e1c1d43be11428db6"
+  },
+  {
+   "titulo": "Concurso Prefeitura de Itaúna-MG: Sai edital para Agente de Trânsito",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-itauna-mg-sai-edital-para-agente-de-transito-94508",
+   "uf": "MG",
+   "nivel": "Médio",
+   "lista_fim": "2027-02-24",
+   "lista_sal": 3697.06,
+   "estruturado": true,
+   "insc_ini": "2027-01-26",
+   "insc_fim": "2027-02-24",
+   "prova": "2027-04-25",
+   "vagas": "6",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Agente Municipal de Trânsito",
+     "requisito": "Ensino médio completo e CNH A e B",
+     "salario": 3697.06,
+     "vagas": "6"
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3697.06,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "c992b4738e8f78fc21c9d95d0e2db588"
+  },
+  {
+   "titulo": "Concurso Passa-Quatro-MG 2027: Prefeitura abre 101 vagas de até R$ 16.524",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-passa-quatro-mg-2027-prefeitura-101-vagas-16-524-95123",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-03-08",
+   "lista_sal": 16524.85,
+   "estruturado": true,
+   "insc_ini": "2027-02-04",
+   "insc_fim": "2027-03-08",
+   "prova": "2027-04-11",
+   "vagas": "101",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta",
+     "requisito": "Nível superior",
+     "salario": null,
+     "vagas": "CR"
+    }
+   ],
+   "categorias": [
+    "Fisioterapia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 16524.85,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "a58e5e5c8c8c54987fac20938b1ab0a6"
+  },
+  {
+   "titulo": "UFMG abre concurso para Professor com salário de R$ 13.753",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/ufmg-abre-concurso-para-professor-com-salario-de-r-13-753-95271",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2027-04-09",
+   "lista_sal": 13753.96,
+   "estruturado": true,
+   "insc_ini": "2026-12-10",
+   "insc_fim": "2027-04-09",
+   "prova": null,
+   "vagas": "1",
+   "cargos": [
+    {
+     "categoria": "Biologia",
+     "cargo": "Ciências biológicas (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Biologia"
+   ],
+   "categoria": "Biologia",
+   "salario": 13753.96,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "auxílio-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "6184ca89a73ada5a6ec9ee5ad2d674a5"
   }
  ]
 }
