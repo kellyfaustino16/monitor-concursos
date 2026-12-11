@@ -7,9 +7,8 @@ K = CFG["cargos"]
 HOJE = dt.date.today()
 H = {"User-Agent": "Mozilla/5.0 (monitor-concursos pessoal)"}
 DATA = "data/concursos.json"
-NOTICIA = re.compile(r"\b\d+\s*(mil\s+)?(concursos|editais|[óo]rg[ãa]os|oportunidades)\b|concursos abertos|editais abertos|somam|"
-                     r"nesta\s+(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|\d)|\d+[ªa]\s+semana|semana de|agenda|calend[áa]rio|"
-                     r"ranking|resumo|confira (os )?concursos|veja (os )?concursos|abrem inscri[çc][õo]es", re.I)
+NOTICIA = re.compile(r"\b\d{2,}\s*(mil\s+)?(concursos|editais|[óo]rg[ãa]os)\b|somam|nesta\s+(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)|"
+                     r"\d+[ªa]\s+semana|semana de|agenda|calend[áa]rio|ranking|resumo|confira (os )?concursos|veja (os )?concursos", re.I)
 
 def get(url):
     r = requests.get(url, headers=H, timeout=30)

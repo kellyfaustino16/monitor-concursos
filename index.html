@@ -39,7 +39,7 @@ const hoje=new Date();hoje.setHours(0,0,0,0);
 const D=s=>s?new Date(s+"T00:00:00"):null;
 const br=s=>s?s.split("-").reverse().join("/"):"não informada";
 const brl=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}):"Salário não informado";
-let all=[],st="todos",ar="Todas",uf="Todos";
+let raw=0,all=[],st="todos",ar="Todas",uf="Todos";
 function prep(c){const i=D(c.insc_ini),f=D(c.insc_fim);
   c.uf=c.uf||(/\bMG\b|Minas Gerais/.test(c.titulo)?"MG":"Nacional");c.categorias=c.categorias||[c.categoria];
   c.dias=f?Math.round((f-hoje)/864e5):null;
@@ -67,10 +67,10 @@ function draw(){
     <ul class="cg">${(c.cargos||[]).slice(0,8).map(a=>`<li><b>${esc(a.cargo)}</b> <span>${esc(a.categoria)}${a.vagas?" · "+esc(a.vagas)+" vaga(s)":""}${a.salario?" · "+brl(a.salario):""}</span></li>`).join("")}</ul>
     <dl><dt>Inscrições</dt><dd>${br(c.insc_ini)} a ${br(c.insc_fim)} ${pz}</dd><dt>Prova</dt><dd>${br(c.prova)}</dd>
     <dt>Vagas</dt><dd>${esc(c.vagas)||"não informado"}</dd><dt>Benefícios</dt><dd>${c.beneficios.map(esc).join(", ")||"não informado"}</dd>
-    ${c.qualquer_curso?"<dt>Formação</dt><dd>Aceita qualquer curso superior</dd>":""}</dl></article>`}).join(""):'<p class="vazio">Nenhum concurso com esses filtros agora.</p>';
+    ${c.qualquer_curso?"<dt>Formação</dt><dd>Aceita qualquer curso superior</dd>":""}</dl></article>`}).join(""):`<p class="vazio">${raw&&!all.length?"O arquivo de dados tem "+raw+" concurso(s), mas nenhum com cargos de interesse e inscrição aberta ou edital publicado. Se o robô acabou de rodar, aguarde a publicação do site e recarregue.":"Nenhum concurso com esses filtros agora."}</p>`;
 }
-fetch("data/concursos.json").then(r=>r.json()).then(d=>{
-  all=d.concursos.map(prep).filter(c=>(c.s=="aberto"||c.s=="breve")&&c.cargos&&c.cargos.length).sort((a,b)=>ordem[a.s]-ordem[b.s]||(a.dias??999)-(b.dias??999));
-  up.textContent="Atualizado em "+new Date(d.atualizado).toLocaleString("pt-BR");draw()})
+fetch("data/concursos.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  raw=d.concursos.length;all=d.concursos.map(prep).filter(c=>(c.s=="aberto"||c.s=="breve")&&c.cargos&&c.cargos.length).sort((a,b)=>ordem[a.s]-ordem[b.s]||(a.dias??999)-(b.dias??999));
+  up.textContent="Atualizado em "+new Date(d.atualizado).toLocaleString("pt-BR")+" · "+raw+" no arquivo de dados";draw()})
  .catch(()=>{up.textContent="Ainda sem dados. Rode o workflow no GitHub Actions.";on.textContent="Sem dados"});
 </script></body></html>
