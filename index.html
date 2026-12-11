@@ -24,6 +24,7 @@ article h3{margin:0;font-size:1.05rem;line-height:1.3}article h3 a{color:var(--i
 .sub{color:var(--mut);font-size:.9rem;margin:.3rem 0}.sal{font-size:1.5rem;font-weight:700;margin:.3rem 0}
 .prazo{font-weight:600}.prazo.u{color:var(--warn)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .9rem;margin:.5rem 0 0;font-size:.92rem}dt{color:var(--mut)}dd{margin:0}
+.cg{list-style:none;padding:0;margin:.5rem 0;font-size:.92rem}.cg li{padding:.25rem 0;border-top:1px solid var(--line)}.cg span{color:var(--mut)}
 .vazio{color:var(--mut);padding:1rem 0}
 </style></head><body>
 <header><h1>Radar Concursos</h1><span class="on" id="on">Online</span></header>
@@ -40,11 +41,11 @@ const br=s=>s?s.split("-").reverse().join("/"):"não informada";
 const brl=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}):"Salário não informado";
 let all=[],st="todos",ar="Todas",uf="Todos";
 function prep(c){const i=D(c.insc_ini),f=D(c.insc_fim);
-  c.uf=/\bMG\b|Minas Gerais/.test(c.titulo)?"MG":"Nacional";
+  c.uf=c.uf||(/\bMG\b|Minas Gerais/.test(c.titulo)?"MG":"Nacional");c.categorias=c.categorias||[c.categoria];
   c.dias=f?Math.round((f-hoje)/864e5):null;
   c.s=f&&f<hoje?"fechado":(i&&i>hoje)?"breve":f?"aberto":"conferir";return c}
 const ordem={aberto:0,breve:1,conferir:2};
-function ok(c,ignoraSt){return (ignoraSt||st=="todos"||(st=="urgente"?(c.s=="aberto"&&c.dias<=7):c.s==st))&&(ar=="Todas"||c.categoria==ar)&&(uf=="Todos"||c.uf==uf)}
+function ok(c,ignoraSt){return (ignoraSt||st=="todos"||(st=="urgente"?(c.s=="aberto"&&c.dias<=7):c.s==st))&&(ar=="Todas"||c.categorias.includes(ar))&&(uf=="Todos"||c.uf==uf)}
 function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button aria-pressed="${v==cur}">${esc(v)}</button>`).join("");
   el.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{fn(vals[i]);draw()})}
 function draw(){
@@ -53,7 +54,7 @@ function draw(){
    ["urgente","Encerram em 7 dias",n(c=>c.s=="aberto"&&c.dias<=7&&ok(c,true)),"a"],["breve","Edital publicado",n(c=>c.s=="breve"&&ok(c,true)),""]];
   k.innerHTML=K.map(x=>`<button class="kpi ${x[3]}" aria-pressed="${st==x[0]}" data-s="${x[0]}"><b>${x[2]}</b><span>${x[1]}</span></button>`).join("");
   k.querySelectorAll("button").forEach(b=>b.onclick=()=>{st=(st==b.dataset.s&&st!="todos")?"todos":b.dataset.s;draw()});
-  chips(fa,["Todas",...new Set(all.map(c=>c.categoria))],ar,v=>ar=v);
+  chips(fa,["Todas",...new Set(all.flatMap(c=>c.categorias))],ar,v=>ar=v);
   chips(fe,["Todos","MG","Nacional"],uf,v=>uf=v);
   t.textContent={todos:"Concursos monitorados",aberto:"Só inscrições abertas",urgente:"Encerram em até 7 dias",breve:"Edital publicado (inscrições ainda não abriram)"}[st];
   const rows=all.filter(c=>ok(c));
@@ -61,14 +62,15 @@ function draw(){
     const bad=c.s=="aberto"?"Inscrições abertas":c.s=="breve"?"Edital publicado":"Conferir datas";
     const pz=c.s=="aberto"?`<span class="prazo ${c.dias<=7?"u":""}">${c.dias==0?"encerra hoje":c.dias==1?"encerra amanhã":"encerra em "+c.dias+" dias"}</span>`:"";
     return `<article><div class="top"><h3><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.titulo)}</a></h3><span class="badge b-${c.s}">${bad}</span></div>
-    <div class="sub">${esc(c.categoria)} · ${c.uf}</div><div class="sal">${brl(c.salario)}</div>
-    <div class="sub" style="margin-top:-.2rem">maior salário do edital</div>
+    <div class="sub">${c.categorias.map(esc).join(" · ")} · ${c.uf}</div><div class="sal">${brl(c.salario)}</div>
+    <div class="sub" style="margin-top:-.2rem">${esc(c.salario_rotulo||"maior salário do edital")}</div>
+    <ul class="cg">${(c.cargos||[]).slice(0,8).map(a=>`<li><b>${esc(a.cargo)}</b> <span>${esc(a.categoria)}${a.vagas?" · "+esc(a.vagas)+" vaga(s)":""}${a.salario?" · "+brl(a.salario):""}</span></li>`).join("")}</ul>
     <dl><dt>Inscrições</dt><dd>${br(c.insc_ini)} a ${br(c.insc_fim)} ${pz}</dd><dt>Prova</dt><dd>${br(c.prova)}</dd>
     <dt>Vagas</dt><dd>${esc(c.vagas)||"não informado"}</dd><dt>Benefícios</dt><dd>${c.beneficios.map(esc).join(", ")||"não informado"}</dd>
     ${c.qualquer_curso?"<dt>Formação</dt><dd>Aceita qualquer curso superior</dd>":""}</dl></article>`}).join(""):'<p class="vazio">Nenhum concurso com esses filtros agora.</p>';
 }
 fetch("data/concursos.json").then(r=>r.json()).then(d=>{
-  all=d.concursos.map(prep).filter(c=>c.s=="aberto"||c.s=="breve").sort((a,b)=>ordem[a.s]-ordem[b.s]||(a.dias??999)-(b.dias??999));
+  all=d.concursos.map(prep).filter(c=>(c.s=="aberto"||c.s=="breve")&&c.cargos&&c.cargos.length).sort((a,b)=>ordem[a.s]-ordem[b.s]||(a.dias??999)-(b.dias??999));
   up.textContent="Atualizado em "+new Date(d.atualizado).toLocaleString("pt-BR");draw()})
  .catch(()=>{up.textContent="Ainda sem dados. Rode o workflow no GitHub Actions.";on.textContent="Sem dados"});
 </script></body></html>

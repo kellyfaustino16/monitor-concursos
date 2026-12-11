@@ -1,199 +1,189 @@
-import json, os, re, hashlib, datetime as dt, requests, feedparser, yaml
+import json, os, re, time, hashlib, datetime as dt, requests, yaml
+from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 CFG = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+K = CFG["cargos"]
 HOJE = dt.date.today()
 H = {"User-Agent": "Mozilla/5.0 (monitor-concursos pessoal)"}
 DATA = "data/concursos.json"
-
-MESES = {"janeiro":1,"fevereiro":2,"março":3,"marco":3,"abril":4,"maio":5,"junho":6,"julho":7,
-         "agosto":8,"setembro":9,"outubro":10,"novembro":11,"dezembro":12}
-MES = r"(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
-RANGE = re.compile(rf"(\d{{1,2}})(?:º)?(?:\s+de\s+{MES})?(?:\s+de\s+(\d{{4}}))?\s*(?:a|à|até|e|ao dia)\s*(\d{{1,2}})(?:º)?\s+de\s+{MES}(?:\s+de\s+(\d{{4}}))?", re.I)
-UNICA = re.compile(rf"(\d{{1,2}})(?:º)?\s+de\s+{MES}(?:\s+de\s+(\d{{4}}))?", re.I)
+NOTICIA = re.compile(r"\b\d+\s*(mil\s+)?(concursos|editais|[óo]rg[ãa]os|oportunidades)\b|concursos abertos|editais abertos|somam|"
+                     r"nesta\s+(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|\d)|\d+[ªa]\s+semana|semana de|agenda|calend[áa]rio|"
+                     r"ranking|resumo|confira (os )?concursos|veja (os )?concursos|abrem inscri[çc][õo]es", re.I)
 
 def get(url):
     r = requests.get(url, headers=H, timeout=30)
     r.raise_for_status()
     return r
 
+def num(s):
+    m = re.search(r"R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+(?:,\d{2})?)", s or "")
+    if not m: return None
+    v = float(m.group(1).replace(".", "").replace(",", "."))
+    return v if v >= 1000 else None          # ignora valores por hora-aula, taxas etc.
+
+def dia(s):
+    m = re.search(r"(\d{2})/(\d{2})/(\d{4})", s or "")
+    try: return dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat() if m else None
+    except ValueError: return None
+
+def listar(f):
+    t = BeautifulSoup(get(f["url"]).text, "html.parser").find("table")   # 1ª tabela = concursos abertos
+    out = []
+    for tr in (t.find_all("tr") if t else []):
+        a = tr.find("a", href=True)
+        if not a: continue
+        cel = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
+        nivel = re.search(r"N[ií]vel:\s*(.+)", cel[0]) if cel else None
+        out.append({"titulo": a.get_text(" ", strip=True), "link": urljoin(f["url"], a["href"]), "uf": f["uf"],
+                    "nivel": nivel.group(1).strip() if nivel else "", "lista_fim": dia(cel[1]) if len(cel) > 1 else None,
+                    "lista_sal": num(cel[3]) if len(cel) > 3 else None})
+    return out
+
 def coletar():
     itens = {}
     for f in CFG["fontes"]:
         try:
-            if f["tipo"] == "rss":
-                for e in feedparser.parse(get(f["url"]).content).entries[:60]:
-                    pub = dt.datetime(*e.published_parsed[:6]).isoformat() if e.get("published_parsed") else ""
-                    itens[e.link] = {"titulo": e.title, "link": e.link, "resumo": e.get("summary", ""), "pub": pub}
-            else:
-                s = BeautifulSoup(get(f["url"]).text, "html.parser")
-                for a in s.find_all("a", href=re.compile(f["link_regex"])):
-                    itens[a["href"]] = {"titulo": a.get_text(" ", strip=True), "link": a["href"], "resumo": ""}
+            for it in listar(f): itens[it["link"]] = it
         except Exception as ex:
             print("Falha na fonte", f["nome"], ex)
     return list(itens.values())
 
-def mk(d, m, y=None):
-    try:
-        if y: return dt.date(int(y), m, int(d))
-        for ano in (HOJE.year, HOJE.year + 1, HOJE.year - 1):
-            c = dt.date(ano, m, int(d))
-            if -45 <= (c - HOJE).days <= 320: return c
-        return dt.date(HOJE.year, m, int(d))
-    except ValueError:
-        return None
+def tabela_cargos(soup):
+    for tb in soup.find_all("table"):
+        rows = [[c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])] for tr in tb.find_all("tr")]
+        if len(rows) > 1 and rows[0] and rows[0][0].lower().startswith("cargo") and any("sal" in h.lower() for h in rows[0]):
+            h = [x.lower() for x in rows[0]]
+            ic = 0
+            ir = next((i for i, x in enumerate(h) if "requisit" in x), None)
+            isl = next(i for i, x in enumerate(h) if "sal" in x)
+            iv = next((i for i, x in enumerate(h) if "vaga" in x), None)
+            return [{"cargo": r[ic], "req": r[ir] if ir is not None and len(r) > ir else "",
+                     "vagas": r[iv] if iv is not None and len(r) > iv else "", "salario": num(r[isl]) if len(r) > isl else None}
+                    for r in rows[1:] if len(r) > isl]
+    return []
 
-def periodo(tr):
-    """Retorna (inicio, fim) de um trecho com datas por extenso ou dd/mm/aaaa."""
-    m = RANGE.search(tr)
-    if m:
-        d1, m1, y1, d2, m2, y2 = m.groups()
-        mm2 = MESES[m2.lower()]; mm1 = MESES[m1.lower()] if m1 else mm2
-        yf = int(y2) if y2 else None
-        yi = int(y1) if y1 else ((yf - (1 if mm1 > mm2 else 0)) if yf else None)
-        a, b = mk(d1, mm1, yi), mk(d2, mm2, yf)
-        if a and b: return a, b
-    nums = re.findall(r"(\d{1,2})/(\d{1,2})/(\d{4})", tr)
-    if len(nums) >= 2:
-        a, b = mk(nums[0][0], int(nums[0][1]), nums[0][2]), mk(nums[1][0], int(nums[1][1]), nums[1][2])
-        if a and b: return a, b
-    return None
+def lista_cargos(soup):
+    """Páginas sem tabela: listas 'Nível superior completo' + itens 'Cargo (12)'."""
+    nivel, out = None, []
+    for ln in soup.get_text("\n", strip=True).split("\n"):
+        if re.match(r"^N[ií]vel\s+\w", ln, re.I) and "(" not in ln and len(ln) < 60 and ":" not in ln:
+            nivel = ln.strip(); continue
+        c = re.match(r"^(.{3,90}?)\s*\((\d+|cr)\)$", ln, re.I)
+        if c and nivel:
+            out.append({"cargo": c.group(1).strip(), "req": nivel, "vagas": c.group(2).upper(), "salario": None})
+        elif nivel and re.match(r"^(Como ser[aã]o|Sobre o autor|Edital e documentos)", ln, re.I):
+            break
+    return out
 
-def unica(tr):
-    m = UNICA.search(tr)
-    if m: return mk(m.group(1), MESES[m.group(2).lower()], m.group(3))
-    m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", tr)
-    if m: return mk(m.group(1), int(m.group(2)), m.group(3))
+def classificar(cargo, req, sal, fallback=None):
+    c, tx = cargo.lower(), (cargo + " " + req).lower()
+    sup = bool(re.search(r"superior|gradua|licenciatura|bacharel", tx))
+    medio = bool(re.search(r"m[eé]dio|t[eé]cnico", req.lower())) and not sup
+    cats = []
+    if any(p in c for p in K["fisioterapia"]): cats.append("Fisioterapia")
+    if any(p in tx for p in K["biologia"]): cats.append("Biologia")
+    ref = sal or fallback          # sem salário do cargo: usa o maior do edital (só se já passar do piso)
+    if sup and ref and ref > CFG["salario_ti_min"] and (
+            any(p in c for p in K["ti"]) or ("analista" in c and any(p in req.lower() for p in K["ti_formacao"]))):
+        cats.append("TI")
+    if sup and ref and ref > CFG["salario_adm_min"] and any(p in c for p in K["adm_cargo"]) \
+            and any(p in req.lower() for p in K["adm_formacao"]):
+        cats.append("Administrativo")
+    if medio and sal and sal > CFG["salario_medio_min"]: cats.append("Nível médio")
+    return cats
 
 def extrair(it):
-    corpo = BeautifulSoup(get(it["link"]).text, "html.parser").get_text(" ", strip=True)
-    corpo = re.split(r"Coment[aá]rios|Veja também", corpo)[0]
-    t = it.get("resumo", "") + " " + corpo
-    low = (it["titulo"] + " " + t).lower()
-    sal = []
-    for v in re.findall(r"R\$\s?(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:,\d{2})?)", t):
-        try: sal.append(float(v.replace(".", "").replace(",", ".")))
-        except ValueError: pass
-    sal = [x for x in sal if 1000 <= x <= 80000]
-    ini = fim = None
-    jan = [t[m.start():m.start() + 170] for m in re.finditer(r"inscri", t, re.I)]
-    for w in jan:
-        p = periodo(w)
-        if p: ini, fim = p; break
-    if not fim:
-        for w in jan:
-            m = re.search(r"at[eé]\s+(.{0,40})", w, re.I)
-            d = unica(m.group(1)) if m else None
-            if d: fim = d; break
-    prova = None
-    for m in re.finditer(r"prova", t, re.I):
-        d = unica(t[m.start():m.start() + 140])
-        if d and d >= HOJE: prova = d; break
-    niv = []
-    if re.search(r"(n[ií]veis?|ensino)[^.]{0,80}m[eé]dio|n[ií]vel m[eé]dio", low): niv.append("medio")
-    if re.search(r"(n[ií]veis?|ensino)[^.]{0,80}superior|n[ií]vel superior|ensino superior|gradua[cç][aã]o", low): niv.append("superior")
-    vagas = re.search(r"(\d[\d\.]*)\s+vagas?", t, re.I)
-    ed = re.search(r"edital\s*(?:n[ºo°\.]*\s*)?(\d{1,4})\s*/\s*(\d{4})", t, re.I)
-    it.update(
-        low=low, edital=f"{ed.group(1)}/{ed.group(2)}" if ed else None, niveis=niv, nivel=" e ".join(niv) or "não identificado",
-        salario=max(sal) if sal else None,
-        insc_ini=ini.isoformat() if ini else None, insc_fim=fim.isoformat() if fim else None,
-        prova=prova.isoformat() if prova else None,
-        vagas=vagas.group(1) if vagas else None,
-        beneficios=sorted({b for b in CFG["beneficios"] if b in low}),
-        qualquer_curso=bool(re.search(r"qualquer (curso|[aá]rea|forma[cç][aã]o)", low)),
-    )
+    soup = BeautifulSoup(get(it["link"]).text, "html.parser")
+    cargos = tabela_cargos(soup) or lista_cargos(soup)
+    texto = re.split(r"Not[ií]cias relacionadas|Sobre o autor", soup.get_text(" ", strip=True))[0]
+    def rot(p):
+        m = re.search(p + r"\s*:?\s*(\d{2}/\d{2}/\d{4})", texto, re.I)
+        return dia(m.group(1)) if m else None
+    ini = rot(r"Abertura\s+(?:das\s+)?inscri[çc][õo]es")
+    fim_rot = rot(r"Encerra(?:mento)?\s+(?:das\s+)?inscri[çc][õo]es")
+    fim = fim_rot or it["lista_fim"]
+    prova = rot(r"Data\s+da\s+prova")
+    vg = re.search(r"Total de vagas\s*([\d\.]+|Cadastro)", texto, re.I)
+    sal_ed = num((re.search(r"Sal[aá]rios?\s+at[eé]\s*(R\$\s*[\d\.,]+)", texto, re.I) or [None, ""])[1]) or it["lista_sal"]
+    achados, confirmado = [], any(c["salario"] for c in cargos)
+    for c in cargos:
+        for cat in classificar(c["cargo"], c["req"], c["salario"], sal_ed if not c["salario"] else None):
+            achados.append({"categoria": cat, "cargo": c["cargo"], "requisito": c["req"], "salario": c["salario"], "vagas": c["vagas"]})
+    if not cargos:                                   # página sem cargos listados: título + salário da lista + texto
+        for cat in classificar(it["titulo"], it["nivel"] + " " + texto[:600], sal_ed):
+            achados.append({"categoria": cat, "cargo": it["titulo"], "requisito": it["nivel"], "salario": sal_ed, "vagas": ""})
+        for cat, ch in (("Fisioterapia", "fisioterapia"), ("Biologia", "biologia")):
+            kw = next((p for p in K[ch] if p in texto.lower()), None)
+            if kw and not any(a["categoria"] == cat for a in achados):
+                achados.append({"categoria": cat, "cargo": kw.capitalize() + " (citado no edital)", "requisito": "", "salario": None, "vagas": ""})
+    ordem = ["Fisioterapia", "Biologia", "TI", "Administrativo", "Nível médio"]
+    cats = sorted({a["categoria"] for a in achados}, key=ordem.index)
+    sals = [a["salario"] for a in achados if a["salario"]]
+    low = texto.lower()
+    it.update(estruturado=bool(fim_rot or cargos), insc_ini=ini, insc_fim=fim, prova=prova, vagas=vg.group(1) if vg else None,
+              cargos=achados, categorias=cats, categoria=cats[0] if cats else None,
+              salario=max(sals) if sals else sal_ed,
+              salario_rotulo="maior salário dos cargos de interesse" if sals and confirmado else "maior salário do edital (conferir o cargo)",
+              beneficios=sorted({b for b in CFG["beneficios"] if b in low}),
+              qualquer_curso=any(re.search(r"qualquer (curso|[aá]rea|forma[cç][aã]o)", a["requisito"].lower()) for a in achados))
     return it
-
-def outro_estado(titulo):
-    for s in CFG["estados_excluir"]:
-        if re.search(rf"\b{s}\b", titulo): return True
-    return any(re.search(rf"\b{re.escape(n)}\b", titulo, re.I) for n in CFG["nomes_excluir"])
-
-def categoria(it):
-    c, sal, nv, low = CFG["categorias"], it["salario"], it["niveis"], it["low"]
-    def tem(k): return any(p in low for p in c[k]["palavras"])
-    if tem("fisioterapia"): return "Fisioterapia"
-    if tem("biologia"): return "Biologia"
-    if tem("ti") and "superior" in nv and sal and sal > CFG["salario_ti_min"]: return "TI"
-    if tem("administrativo") and "superior" in nv and sal and sal > CFG["salario_adm_min"]: return "Administrativo"
-    if "medio" in nv and sal and sal > CFG["salario_medio_min"]: return "Nível médio"
-    return None
 
 def status(it):
     ini, fim = it["insc_ini"], it["insc_fim"]
-    if fim and dt.date.fromisoformat(fim) < HOJE: return "encerrado"
+    if not fim: return "sem data"
+    if dt.date.fromisoformat(fim) < HOJE: return "encerrado"
     if ini and dt.date.fromisoformat(ini) > HOJE: return "edital publicado"
-    return "inscrições abertas" if fim else "conferir datas"
+    return "inscrições abertas"
 
 def br(d): return dt.date.fromisoformat(d).strftime("%d/%m/%Y") if d else "não informada"
+def brl(v): return f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if v else "não informado"
 
 def msg(it, novo):
-    sal = f"R$ {it['salario']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if it["salario"] else "não informado"
-    return (f"{'🆕' if novo else '🔄'} <b>{it['titulo']}</b>\n"
-            f"Área: {it['categoria']} | Nível: {it['nivel']}\nSituação: <b>{it['status']}</b>\n"
-            f"💰 Maior salário do edital: {sal}\n📝 Inscrições: {br(it['insc_ini'])} a {br(it['insc_fim'])}\n"
-            f"📅 Prova: {br(it['prova'])}\n👥 Vagas: {it['vagas'] or 'não informado'}\n"
-            f"🎁 Benefícios: {', '.join(it['beneficios']) or 'não informado'}\n"
+    linhas = "\n".join(f"  • {a['cargo']} ({a['categoria']}): {brl(a['salario'])} — {a['requisito'] or 'requisito não informado'}"
+                       for a in it["cargos"][:8])
+    return (f"{'🆕' if novo else '🔄'} <b>{it['titulo']}</b>\nÁreas: {', '.join(it['categorias'])} | {it['uf']}\n"
+            f"Situação: <b>{it['status']}</b>\n🎯 Cargos de interesse:\n{linhas}\n"
+            f"💰 {it['salario_rotulo'].capitalize()}: {brl(it['salario'])}\n"
+            f"📝 Inscrições: {br(it['insc_ini'])} a {br(it['insc_fim'])}\n📅 Prova: {br(it['prova'])}\n"
+            f"👥 Vagas do edital: {it['vagas'] or 'não informado'}\n🎁 Benefícios: {', '.join(it['beneficios']) or 'não informado'}\n"
             + ("🎓 Aceita qualquer curso superior\n" if it["qualquer_curso"] else "") + it["link"])
 
 def telegram(texto):
     tok, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    if not tok: print(texto); return
-    requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                  data={"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": True})
-
-UFS = set(CFG["estados_excluir"]) | {"MG"}
-
-def chave(titulo):
-    """Identifica o concurso (órgão + UF) para juntar várias matérias sobre ele."""
-    t = re.sub(r"^(novo\s+)?(concurso|processo seletivo|edital)(\s+p[úu]blico)?(\s+(do|da|de|dos|das))?\s+", "", titulo.strip(), flags=re.I)
-    w = t.split()
-    for n, p in enumerate(w):
-        if p.strip(",:;.") in UFS:
-            return re.sub(r"\W+", " ", " ".join(w[:n + 1]).lower()).strip()
-    for p in w:
-        if p.isupper() and len(p.strip(",:;.")) >= 3:
-            return p.strip(",:;.").lower()
-    nome = []
-    for p in w[:5]:
-        if p[0].isupper() or (nome and p.lower() in ("de", "da", "do", "dos", "das", "e")): nome.append(p)
-        else: break
-    return re.sub(r"\W+", " ", " ".join(nome or w[:2]).lower()).strip()
+    if not tok or not chat:
+        print("Telegram não configurado"); print(texto); return
+    r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                      data={"chat_id": chat, "text": texto[:4000], "parse_mode": "HTML", "disable_web_page_preview": True})
+    print("Telegram:", r.status_code)
 
 def main():
-    antigos = {i.get("chave", i["link"]): i for i in json.load(open(DATA))["concursos"]} if os.path.exists(DATA) else {}
+    antigos = {i["link"]: i for i in json.load(open(DATA))["concursos"]} if os.path.exists(DATA) else {}
     brutos = coletar()
-    print("Itens coletados:", len(brutos))
-    grupos = {}
-    for it in brutos:
-        if outro_estado(it["titulo"]):
-            print("DESCARTADO (outro estado):", it["titulo"]); continue
-        grupos.setdefault(chave(it["titulo"]), []).append(it)
+    print("Concursos abertos listados:", len(brutos))
     final = []
-    for k, itens in grupos.items():
-        itens.sort(key=lambda i: i.get("pub", ""), reverse=True)  # mais recente primeiro
-        vistos = {}
-        for it in itens[:8]:
-            try: it = extrair(it)
-            except Exception as ex: print("Falha", it["link"], ex); continue
-            it["categoria"], it["status"] = categoria(it), status(it)
-            if not (it["categoria"] and it["status"] in ("inscrições abertas", "edital publicado")):
-                print("DESCARTADO:", it["status"], "| categoria", it["categoria"], "| salario", it["salario"], "|", it["titulo"]); continue
-            sub = it["edital"] or it["insc_ini"] or it["insc_fim"]
-            if sub in vistos: continue          # matéria mais antiga do mesmo edital
-            vistos[sub] = it
-        for sub, it in vistos.items():
-            ck = f"{k}|{sub}"
-            del it["low"]; it["chave"] = ck
-            it["assinatura"] = hashlib.md5(json.dumps([it[x] for x in ("status", "insc_ini", "insc_fim", "prova", "salario")]).encode()).hexdigest()
-            ant = antigos.get(ck)
-            if not ant or ant["assinatura"] != it["assinatura"]:
-                telegram(msg(it, novo=not ant))
-            final.append(it)
+    for it in brutos:
+        if it["lista_fim"] and it["lista_fim"] < HOJE.isoformat():
+            continue
+        if NOTICIA.search(it["titulo"]):
+            print("DESCARTADO (notícia/resumo):", it["titulo"]); continue
+        try: it = extrair(it); time.sleep(0.4)
+        except Exception as ex: print("Falha", it["link"], ex); continue
+        it["status"] = status(it)
+        if not it["estruturado"]:
+            print("DESCARTADO (sem edital/cargos na página, provável notícia):", it["titulo"]); continue
+        if it["status"] not in ("inscrições abertas", "edital publicado") or not it["categorias"]:
+            print("DESCARTADO:", it["status"], "|", it["titulo"]); continue
+        it["assinatura"] = hashlib.md5(json.dumps([it["status"], it["insc_ini"], it["insc_fim"], it["prova"],
+                          [(a["categoria"], a["cargo"], a["salario"]) for a in it["cargos"]]], default=str).encode()).hexdigest()
+        ant = antigos.get(it["link"])
+        if not ant or ant["assinatura"] != it["assinatura"]:
+            telegram(msg(it, novo=not ant))
+        final.append(it)
     print("Aprovados:", len(final))
     final.sort(key=lambda i: i["insc_fim"] or "9999")
     json.dump({"atualizado": dt.datetime.now().isoformat(timespec="minutes"), "concursos": final},
               open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-main()
+if __name__ == "__main__":
+    main()

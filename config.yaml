@@ -1,22 +1,22 @@
-# ===== FONTES (ajuste/valide as URLs no primeiro teste) =====
+# ===== FONTES =====
 fontes:
-  - {nome: "Folha Dirigida - Concursos abertos", tipo: rss, url: "https://folha.qconcursos.com/concursos-abertos/feed"}
-  - {nome: "Folha Dirigida - Minas Gerais",      tipo: rss, url: "https://folha.qconcursos.com/concursos-minas-gerais-mg/feed"}
+  - {nome: "Ache Concursos - Minas Gerais", tipo: ache, url: "https://www.acheconcursos.com.br/concursos-minas-gerais", uf: "MG"}
+  - {nome: "Ache Concursos - Federais",      tipo: ache, url: "https://www.acheconcursos.com.br/concursos-brasil",       uf: "Nacional"}
 
-# ===== CRITÉRIOS =====
+# ===== PISOS SALARIAIS (conferidos no salário do CARGO) =====
 salario_medio_min: 3000
-salario_adm_min: 12000
 salario_ti_min: 12000
-categorias:
-  fisioterapia: {palavras: [fisioterapeuta, fisioterapia]}
-  biologia:     {palavras: [biólogo, biologo, biologia, ciências biológicas, ciencias biologicas]}
-  ti:
-    nivel: superior
-    palavras: [tecnologia da informação, tecnologia da informacao, analista de sistemas, analista de ti, desenvolvedor, programador, suporte técnico, segurança da informação, ciência de dados, banco de dados, infraestrutura de ti, analista de tecnologia]
-  administrativo:
-    nivel: superior
-    palavras: [analista administrativo, administrador, analista de gestão, analista de gestao, analista de processos, gestão pública, especialista em gestão, analista técnico administrativo, analista judiciário, auditor, analista de controle]
-# Siglas de outros estados que EXCLUEM o concurso (MG fica de fora da lista)
-estados_excluir: [AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS,PA,PB,PR,PE,PI,RJ,RN,RS,RO,RR,SC,SP,SE,TO]
-nomes_excluir: [Acre,Alagoas,Amapá,Amazonas,Bahia,Ceará,Distrito Federal,Espírito Santo,Goiás,Maranhão,Mato Grosso,Pará,Paraíba,Paraná,Pernambuco,Piauí,Rio de Janeiro,Rio Grande do Norte,Rio Grande do Sul,Rondônia,Roraima,Santa Catarina,São Paulo,Sergipe,Tocantins]
-beneficios: [auxílio-alimentação, auxílio alimentação, vale-alimentação, vale alimentação, auxílio-transporte, auxílio transporte, plano de saúde, assistência médica, assistência pré-escolar, auxílio-creche, auxílio saúde, gratificação, adicional, insalubridade, produtividade, vale-refeição]
+salario_adm_min: 12000
+
+# ===== CARGOS DE INTERESSE (busca no nome do cargo e nos requisitos) =====
+cargos:
+  fisioterapia: [fisioterapeuta, fisioterapia]
+  biologia: [biólogo, biologo, biologia, ciências biológicas, ciencias biologicas]
+  # cargo de TI: o próprio nome do cargo
+  ti: [tecnologia da informação, tecnologia da informacao, analista de sistemas, analista de dados, ciência de dados, ciencia de dados, analista de governança, analista de governanca, governança de ti, desenvolvedor, programador, segurança da informação, analista de ti, banco de dados, infraestrutura de ti]
+  # "Analista" cujo requisito exige formação em tecnologia
+  ti_formacao: [informática, informatica, computação, computacao, sistemas de informação, sistemas de informacao, tecnologia da informação, tecnologia da informacao, engenharia de software, ciência de dados, análise de sistemas, tecnologia]
+  adm_cargo: [analista, administrador, gestor, especialista em gestão]
+  adm_formacao: [administração, administracao, gestão, gestao, processos gerenciais, qualquer curso superior, qualquer área, qualquer area, qualquer formação, qualquer formacao, curso superior completo, nível superior completo]
+
+beneficios: [auxílio-alimentação, auxílio alimentação, vale-alimentação, vale alimentação, auxílio-transporte, auxílio transporte, plano de saúde, assistência médica, assistência pré-escolar, auxílio-creche, auxílio saúde, gratificação, adicional, insalubridade, produtividade, vale-refeição, cesta básica]
