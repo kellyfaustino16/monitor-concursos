@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11T12:20",
+ "atualizado": "2026-12-11T12:26",
  "concursos": [
   {
    "titulo": "Processo Seletivo Prefeitura São Tomás de Aquino-MG 2026: Saiu edital",
@@ -289,6 +289,38 @@
    "assinatura": "62527d9e011ebb14d08061aedcf3fdee"
   },
   {
+   "titulo": "Prefeitura de São Romão-MG abre edital com 31 oportunidades para dois cargos",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-sao-romao-mg-abre-edital-31-oportunidades-93638",
+   "uf": "MG",
+   "nivel": "Médio",
+   "lista_fim": "2026-12-30",
+   "lista_sal": 3242.0,
+   "estruturado": true,
+   "insc_ini": "2026-11-30",
+   "insc_fim": "2026-12-30",
+   "prova": "2027-01-30",
+   "vagas": "31",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Prefeitura de São Romão-MG abre edital com 31 oportunidades para dois cargos",
+     "requisito": "Médio",
+     "salario": 3242.0,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3242.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "e8413ea026f5cd2bc34e3afae99c5fd9"
+  },
+  {
    "titulo": "Concurso Prefeitura de Patis-MG 2026: Sai edital com 154 vagas",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-patis-mg-2026-sai-edital-com-154-vagas-93581",
    "uf": "MG",
@@ -538,6 +570,70 @@
    "qualquer_curso": false,
    "status": "edital publicado",
    "assinatura": "216b58fc950d0f52942c19df02bfee3d"
+  },
+  {
+   "titulo": "Concurso UFV-MG: 2 editais saem para Professor Assistente",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-ufv-mg-2-editais-saem-para-professor-assistente-94810",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2027-01-22",
+   "lista_sal": 13753.96,
+   "estruturado": true,
+   "insc_ini": "2026-11-23",
+   "insc_fim": "2027-01-22",
+   "prova": "2027-02-15",
+   "vagas": "2",
+   "cargos": [
+    {
+     "categoria": "Biologia",
+     "cargo": "Ciências biológicas (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Biologia"
+   ],
+   "categoria": "Biologia",
+   "salario": 13753.96,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "0fe2bec2b2b16caa08c99cb2c6750751"
+  },
+  {
+   "titulo": "Concurso Prefeitura Pains-MG 2027; veja os 2 editais abertos",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-pains-mg-2027-veja-os-2-editais-abertos-94260",
+   "uf": "MG",
+   "nivel": "Médio e Superior",
+   "lista_fim": "2027-02-04",
+   "lista_sal": 3847.97,
+   "estruturado": true,
+   "insc_ini": "2027-01-06",
+   "insc_fim": "2027-02-04",
+   "prova": "2027-03-07",
+   "vagas": "18",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Agente de Combate às Endemias (ACE)",
+     "requisito": "Ensino médio completo e curso de formação inicial de, no mínimo, 40 horas",
+     "salario": 3242.0,
+     "vagas": "4"
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3242.0,
+   "salario_rotulo": "maior salário dos cargos de interesse",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "b13862a627fc5aedaa441641f5ba6d0a"
   },
   {
    "titulo": "Concurso Câmara Jacutinga-MG 2026/2027 é aberto para 3 cargos",
