@@ -1,38 +1,6 @@
 {
- "atualizado": "2026-12-11T12:26",
+ "atualizado": "2026-12-12T04:49",
  "concursos": [
-  {
-   "titulo": "Processo Seletivo Prefeitura São Tomás de Aquino-MG 2026: Saiu edital",
-   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/processo-seletivo-prefeitura-sao-tomas-de-aquino-mg-94194",
-   "uf": "MG",
-   "nivel": "Médio, Técnico e Superior",
-   "lista_fim": "2026-12-11",
-   "lista_sal": 4978.6,
-   "estruturado": true,
-   "insc_ini": "2026-11-24",
-   "insc_fim": "2026-12-11",
-   "prova": null,
-   "vagas": "17",
-   "cargos": [
-    {
-     "categoria": "Fisioterapia",
-     "cargo": "Fisioterapeuta (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    }
-   ],
-   "categorias": [
-    "Fisioterapia"
-   ],
-   "categoria": "Fisioterapia",
-   "salario": 4978.6,
-   "salario_rotulo": "maior salário do edital (conferir o cargo)",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "status": "inscrições abertas",
-   "assinatura": "11f052335d9ba485f43b23a71ac09b05"
-  },
   {
    "titulo": "Prefeitura de Piranguçu-MG abre edital com vagas de até R$ 13.951",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-pirangucu-mg-abre-edital-com-vagas-13-951-95232",
@@ -602,6 +570,40 @@
    "qualquer_curso": false,
    "status": "inscrições abertas",
    "assinatura": "0fe2bec2b2b16caa08c99cb2c6750751"
+  },
+  {
+   "titulo": "Concurso Marinha 2026/2027: Editais abrem mais de 600 vagas no SMV para temporários",
+   "link": "https://www.acheconcursos.com.br/concursos-marinha/concurso-marinha-editais-abrem-mais-de-600-vagas-no-smv-para-temporarios-95304",
+   "uf": "Nacional",
+   "nivel": "Fundamental, Médio e Técnico",
+   "lista_fim": "2027-02-03",
+   "lista_sal": 3835.42,
+   "estruturado": true,
+   "insc_ini": "2026-12-10",
+   "insc_fim": "2027-02-03",
+   "prova": "2027-03-14",
+   "vagas": "678",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Concurso Marinha 2026/2027: Editais abrem mais de 600 vagas no SMV para temporários",
+     "requisito": "Fundamental, Médio e Técnico",
+     "salario": 3835.42,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3835.42,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "assistência médica"
+   ],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "a48b5f25c6c894d2a80eb0c68183650f"
   },
   {
    "titulo": "Concurso Prefeitura Pains-MG 2027; veja os 2 editais abertos",
