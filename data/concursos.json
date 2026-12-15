@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T17:36",
+ "atualizado": "2026-12-15T17:39",
  "concursos": [
   {
    "titulo": "Prefeitura de Piranguçu-MG abre edital com vagas de até R$ 13.951",
@@ -377,6 +377,40 @@
    "assinatura": "3112e3def922d7273f76a2985fe5f0f7"
   },
   {
+   "titulo": "Concurso UFLA-MG: Edital 144/2026 abre 16 vagas para Professores",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-ufla-mg-edital-144-2026-abre-16-vagas-para-professores-94844",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2027-01-04",
+   "lista_sal": 13753.96,
+   "estruturado": true,
+   "insc_ini": "2026-12-04",
+   "insc_fim": "2027-01-04",
+   "prova": null,
+   "vagas": "16",
+   "cargos": [
+    {
+     "categoria": "TI",
+     "cargo": "Ciência de dados (citado no edital)",
+     "requisito": "Superior",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "TI"
+   ],
+   "categoria": "TI",
+   "salario": 13753.96,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "auxílio-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "8f2c348389de51ca86a39e59c57eb521"
+  },
+  {
    "titulo": "Prefeitura de Salto da Divisa-MG abre 21 vagas na Saúde; veja edital",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-salto-da-divisa-mg-abre-21-vagas-para-agente-de-saude-e-endemias-93681",
    "uf": "MG",
@@ -452,6 +486,40 @@
    "assinatura": "b05994633f9cb8ce3658a701e4249418"
   },
   {
+   "titulo": "UFV-MG divulga edital 66/2026 para Professor Assistente",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/ufv-mg-divulga-edital-66-2026-para-professor-94860",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2027-01-07",
+   "lista_sal": 13753.96,
+   "estruturado": true,
+   "insc_ini": "2026-11-23",
+   "insc_fim": "2027-01-07",
+   "prova": "2027-02-15",
+   "vagas": "1",
+   "cargos": [
+    {
+     "categoria": "TI",
+     "cargo": "Banco de dados (citado no edital)",
+     "requisito": "Superior",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "TI"
+   ],
+   "categoria": "TI",
+   "salario": 13753.96,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "auxílio-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "3ee0e34c5078f91db06c0562a671acb4"
+  },
+  {
    "titulo": "Concurso COFEN 2026: Edital é publicado!",
    "link": "https://www.acheconcursos.com.br/concursos-distrito-federal/concurso-cofen-2026-saiu-edital-94874",
    "uf": "Nacional",
@@ -470,10 +538,18 @@
      "requisito": "",
      "salario": null,
      "vagas": ""
+    },
+    {
+     "categoria": "TI",
+     "cargo": "Tecnologia da informação (citado no edital)",
+     "requisito": "Superior",
+     "salario": null,
+     "vagas": ""
     }
    ],
    "categorias": [
-    "Enfermagem"
+    "Enfermagem",
+    "TI"
    ],
    "categoria": "Enfermagem",
    "salario": 18950.52,
@@ -485,7 +561,7 @@
    ],
    "qualquer_curso": false,
    "status": "inscrições abertas",
-   "assinatura": "fcf1eee958e74e9ee4e09d6d80c53c32"
+   "assinatura": "ea9bde621e40206677c10b0d46be08b4"
   },
   {
    "titulo": "Prefeitura de São José do Divino-MG abre 18 vagas via processo seletivo",
