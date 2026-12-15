@@ -122,6 +122,11 @@ def extrair(it):
             kw = next((p for p in K[ch] if p in texto.lower()), None)
             if kw and not any(a["categoria"] == cat for a in achados):
                 achados.append({"categoria": cat, "cargo": kw.capitalize() + " (citado no edital)", "requisito": "", "salario": None, "vagas": ""})
+        tl = texto.lower()    # TI: sem lista de cargos, vale se o edital cita cargo de TI e o maior salário passa do piso
+        kw = next((p for p in K["ti"] if p in tl), None)
+        if kw and sal_ed and sal_ed > CFG["salario_ti_min"] and "superior" in (it["nivel"] + " " + tl[:600]).lower() \
+                and not any(a["categoria"] == "TI" for a in achados):
+            achados.append({"categoria": "TI", "cargo": kw.capitalize() + " (citado no edital)", "requisito": it["nivel"], "salario": None, "vagas": ""})
     ordem = ["Fisioterapia", "Enfermagem", "Biologia", "TI", "Administrativo", "Nível médio"]
     cats = sorted({a["categoria"] for a in achados}, key=ordem.index)
     sals = [a["salario"] for a in achados if a["salario"]]
