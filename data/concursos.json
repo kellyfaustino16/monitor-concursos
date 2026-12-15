@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T15:12",
+ "atualizado": "2026-12-15T17:36",
  "concursos": [
   {
    "titulo": "Prefeitura de Piranguçu-MG abre edital com vagas de até R$ 13.951",
@@ -52,10 +52,18 @@
      "requisito": "",
      "salario": null,
      "vagas": ""
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
     }
    ],
    "categorias": [
-    "Fisioterapia"
+    "Fisioterapia",
+    "Enfermagem"
    ],
    "categoria": "Fisioterapia",
    "salario": 17954.23,
@@ -63,7 +71,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "inscrições abertas",
-   "assinatura": "5acfa5082b936d4ea1c877b78b48f7fb"
+   "assinatura": "bc80213293f043ddc9308c132fbe3184"
   },
   {
    "titulo": "Edital Carmo da Cachoeira-MG: Prefeitura abre vagas na saúde",
@@ -126,6 +134,38 @@
    "assinatura": "7b0a743a4d0d5aaf26b4ee63b0b8dc04"
   },
   {
+   "titulo": "Rede SARAH no DF abre concurso para Analista de TI e paga R$ 14 mil",
+   "link": "https://www.acheconcursos.com.br/concursos-distrito-federal/rede-sarah-no-df-abre-concurso-para-analista-de-ti-e-paga-r-14-mil-94615",
+   "uf": "Nacional",
+   "nivel": "Superior",
+   "lista_fim": "2026-12-17",
+   "lista_sal": 14972.56,
+   "estruturado": true,
+   "insc_ini": "2026-11-23",
+   "insc_fim": "2026-12-17",
+   "prova": null,
+   "vagas": null,
+   "cargos": [
+    {
+     "categoria": "TI",
+     "cargo": "Rede SARAH no DF abre concurso para Analista de TI e paga R$ 14 mil",
+     "requisito": "Superior",
+     "salario": 14972.56,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "TI"
+   ],
+   "categoria": "TI",
+   "salario": 14972.56,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "fa5d23b5768a8f41591dc79730520294"
+  },
+  {
    "titulo": "Concurso Prefeitura Munhoz-MG 2026: Edital é divulgado",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-munhoz-mg-2026-edital-e-divulgado-93509",
    "uf": "MG",
@@ -176,10 +216,18 @@
      "requisito": "",
      "salario": null,
      "vagas": ""
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
     }
    ],
    "categorias": [
-    "Fisioterapia"
+    "Fisioterapia",
+    "Enfermagem"
    ],
    "categoria": "Fisioterapia",
    "salario": 7950.0,
@@ -187,7 +235,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "inscrições abertas",
-   "assinatura": "b5b71c4dc0e46e01f816a8915627f73b"
+   "assinatura": "046039ea6d81de7efa2f819ced897d79"
   },
   {
    "titulo": "Prefeitura de São Pedro da União-MG lança edital com 29 vagas de até R$ 17,6 mil",
@@ -307,10 +355,18 @@
      "requisito": "",
      "salario": null,
      "vagas": ""
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
     }
    ],
    "categorias": [
-    "Fisioterapia"
+    "Fisioterapia",
+    "Enfermagem"
    ],
    "categoria": "Fisioterapia",
    "salario": 13500.0,
@@ -318,7 +374,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "inscrições abertas",
-   "assinatura": "9d81e5fe8e780f7d4080d838b545f94d"
+   "assinatura": "3112e3def922d7273f76a2985fe5f0f7"
   },
   {
    "titulo": "Prefeitura de Salto da Divisa-MG abre 21 vagas na Saúde; veja edital",
@@ -369,6 +425,13 @@
    "vagas": "88",
    "cargos": [
     {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro",
+     "requisito": "Superior + registro no Conselho Regional de Enfermagem",
+     "salario": 2941.4,
+     "vagas": "2"
+    },
+    {
      "categoria": "Fisioterapia",
      "cargo": "Fisioterapeuta I",
      "requisito": "Superior + registro no Conselho Regional",
@@ -377,15 +440,84 @@
     }
    ],
    "categorias": [
-    "Fisioterapia"
+    "Fisioterapia",
+    "Enfermagem"
    ],
    "categoria": "Fisioterapia",
-   "salario": 2406.6,
+   "salario": 2941.4,
    "salario_rotulo": "maior salário dos cargos de interesse",
    "beneficios": [],
    "qualquer_curso": false,
    "status": "inscrições abertas",
-   "assinatura": "69b7b46491bce4813e06ceb7ae71450b"
+   "assinatura": "b05994633f9cb8ce3658a701e4249418"
+  },
+  {
+   "titulo": "Concurso COFEN 2026: Edital é publicado!",
+   "link": "https://www.acheconcursos.com.br/concursos-distrito-federal/concurso-cofen-2026-saiu-edital-94874",
+   "uf": "Nacional",
+   "nivel": "Superior",
+   "lista_fim": "2027-01-11",
+   "lista_sal": 18950.52,
+   "estruturado": true,
+   "insc_ini": "2026-11-26",
+   "insc_fim": "2027-01-11",
+   "prova": "2027-02-28",
+   "vagas": "450",
+   "cargos": [
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Enfermagem"
+   ],
+   "categoria": "Enfermagem",
+   "salario": 18950.52,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "auxílio-alimentação",
+    "auxílio-creche",
+    "auxílio-transporte"
+   ],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "fcf1eee958e74e9ee4e09d6d80c53c32"
+  },
+  {
+   "titulo": "Prefeitura de São José do Divino-MG abre 18 vagas via processo seletivo",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-sao-jose-do-divino-mg-18-vagas-95028",
+   "uf": "MG",
+   "nivel": "Médio, Técnico e Superior",
+   "lista_fim": "2027-01-14",
+   "lista_sal": 3325.0,
+   "estruturado": true,
+   "insc_ini": "2026-12-21",
+   "insc_fim": "2027-01-14",
+   "prova": "2027-02-14",
+   "vagas": "18",
+   "cargos": [
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Enfermagem"
+   ],
+   "categoria": "Enfermagem",
+   "salario": 3325.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "56300d7a8cca0e42574995a5a146697e"
   },
   {
    "titulo": "Concurso Prefeitura de Santa Luzia-MG lança edital com 454 vagas",
@@ -408,6 +540,13 @@
      "vagas": "1"
     },
     {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro",
+     "requisito": "Nível superior completo",
+     "salario": null,
+     "vagas": "50"
+    },
+    {
      "categoria": "Fisioterapia",
      "cargo": "Fisioterapeuta",
      "requisito": "Nível superior completo",
@@ -417,6 +556,7 @@
    ],
    "categorias": [
     "Fisioterapia",
+    "Enfermagem",
     "Biologia"
    ],
    "categoria": "Fisioterapia",
@@ -425,7 +565,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "edital publicado",
-   "assinatura": "b3a58406ed431d498caf2f727d54991a"
+   "assinatura": "b2d0d779211e99646ede0c324cfa6094"
   },
   {
    "titulo": "Concurso Prefeitura de Lagoa Santa-MG: Edital tem 79 vagas de até R$ 8,8 mil",
@@ -448,6 +588,13 @@
      "vagas": ""
     },
     {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    },
+    {
      "categoria": "Biologia",
      "cargo": "Biólogo (citado no edital)",
      "requisito": "",
@@ -457,6 +604,7 @@
    ],
    "categorias": [
     "Fisioterapia",
+    "Enfermagem",
     "Biologia"
    ],
    "categoria": "Fisioterapia",
@@ -465,7 +613,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "edital publicado",
-   "assinatura": "1563101c2d88edac0f6777ce68189f2a"
+   "assinatura": "b3651df351deb23cb9e34dce34f83af8"
   },
   {
    "titulo": "Concurso Prefeitura de Paraguaçu-MG abre 100 vagas de até R$ 20 mil",
@@ -486,18 +634,26 @@
      "requisito": "Médio profissionalizante ou médio + curso técnico e registro no COREN",
      "salario": 3364.37,
      "vagas": "19"
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (ESF)",
+     "requisito": "Superior completo e registro no COREN",
+     "salario": 6480.69,
+     "vagas": "8"
     }
    ],
    "categorias": [
+    "Enfermagem",
     "Nível médio"
    ],
-   "categoria": "Nível médio",
-   "salario": 3364.37,
+   "categoria": "Enfermagem",
+   "salario": 6480.69,
    "salario_rotulo": "maior salário dos cargos de interesse",
    "beneficios": [],
    "qualquer_curso": false,
    "status": "edital publicado",
-   "assinatura": "a8fee12f75c482aaf940ac7138000df6"
+   "assinatura": "6c46917897c07974426b808da8abbfad"
   },
   {
    "titulo": "Edital Santana dos Montes-MG 2026: Prefeitura abre concurso com vagas de até R$ 20.418",
@@ -512,6 +668,13 @@
    "prova": "2027-02-21",
    "vagas": "21",
    "cargos": [
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro",
+     "requisito": "Ensino superior e registro no conselho de classe",
+     "salario": 5833.84,
+     "vagas": "Cadastro reserva"
+    },
     {
      "categoria": "Fisioterapia",
      "cargo": "Fisioterapeuta",
@@ -529,6 +692,7 @@
    ],
    "categorias": [
     "Fisioterapia",
+    "Enfermagem",
     "Nível médio"
    ],
    "categoria": "Fisioterapia",
@@ -537,7 +701,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "edital publicado",
-   "assinatura": "216b58fc950d0f52942c19df02bfee3d"
+   "assinatura": "f11e9f4b73c29d34aa22d64e5ca3d1a4"
   },
   {
    "titulo": "Concurso UFV-MG: 2 editais saem para Professor Assistente",
@@ -722,10 +886,18 @@
      "requisito": "",
      "salario": null,
      "vagas": ""
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
     }
    ],
    "categorias": [
-    "Fisioterapia"
+    "Fisioterapia",
+    "Enfermagem"
    ],
    "categoria": "Fisioterapia",
    "salario": 3242.0,
@@ -733,7 +905,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "edital publicado",
-   "assinatura": "903c14c62d4ac4c2e1eb6b6d6e498d64"
+   "assinatura": "3bba60b1470820970ab383278467ddfc"
   },
   {
    "titulo": "Concurso Prefeitura de Nova Ponte-MG 2027: Sai edital",
@@ -813,15 +985,30 @@
    "vagas": "101",
    "cargos": [
     {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro",
+     "requisito": "Nível superior",
+     "salario": null,
+     "vagas": "1"
+    },
+    {
      "categoria": "Fisioterapia",
      "cargo": "Fisioterapeuta",
      "requisito": "Nível superior",
      "salario": null,
      "vagas": "CR"
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro do PSF",
+     "requisito": "Nível superior",
+     "salario": null,
+     "vagas": "1"
     }
    ],
    "categorias": [
-    "Fisioterapia"
+    "Fisioterapia",
+    "Enfermagem"
    ],
    "categoria": "Fisioterapia",
    "salario": 16524.85,
@@ -829,7 +1016,7 @@
    "beneficios": [],
    "qualquer_curso": false,
    "status": "edital publicado",
-   "assinatura": "a58e5e5c8c8c54987fac20938b1ab0a6"
+   "assinatura": "11da3589b3b3b6718fb5d4b0215d3594"
   },
   {
    "titulo": "UFMG abre concurso para Professor com salário de R$ 13.753",
