@@ -34,7 +34,11 @@ def listar(f):
         if not a: continue
         cel = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
         nivel = re.search(r"N[ií]vel:\s*(.+)", cel[0]) if cel else None
-        out.append({"titulo": a.get_text(" ", strip=True), "link": urljoin(f["url"], a["href"]), "uf": f["uf"],
+        titulo = a.get_text(" ", strip=True)
+        uf = f["uf"]
+        if uf == "DF":      # órgão federal sediado em Brasília = Nacional; do contrário, DF local
+            uf = "Nacional" if any(p in titulo.lower() for p in K["federal_df"]) else "DF"
+        out.append({"titulo": titulo, "link": urljoin(f["url"], a["href"]), "uf": uf,
                     "nivel": nivel.group(1).strip() if nivel else "", "lista_fim": dia(cel[1]) if len(cel) > 1 else None,
                     "lista_sal": num(cel[3]) if len(cel) > 3 else None})
     return out
@@ -81,12 +85,14 @@ def classificar(cargo, req, sal, fallback=None):
     medio = bool(re.search(r"m[eé]dio|t[eé]cnico", req.lower())) and not sup
     cats = []
     if any(p in c for p in K["fisioterapia"]): cats.append("Fisioterapia")
+    if any(p in c for p in K["enfermagem"]) and not any(p in c for p in K["enfermagem_excluir"]): cats.append("Enfermagem")
     if any(p in tx for p in K["biologia"]): cats.append("Biologia")
     ref = sal or fallback          # sem salário do cargo: usa o maior do edital (só se já passar do piso)
     if sup and ref and ref > CFG["salario_ti_min"] and (
             any(p in c for p in K["ti"]) or ("analista" in c and any(p in req.lower() for p in K["ti_formacao"]))):
         cats.append("TI")
-    if sup and ref and ref > CFG["salario_adm_min"] and any(p in c for p in K["adm_cargo"]) \
+    adm_ok = any(p in c for p in (K["adm_cargo"] if sal else K["adm_cargo_estrito"]))   # sem salário do cargo: nome mais restrito
+    if sup and ref and ref > CFG["salario_adm_min"] and adm_ok \
             and any(p in req.lower() for p in K["adm_formacao"]):
         cats.append("Administrativo")
     if medio and sal and sal > CFG["salario_medio_min"]: cats.append("Nível médio")
@@ -112,11 +118,11 @@ def extrair(it):
     if not cargos:                                   # página sem cargos listados: título + salário da lista + texto
         for cat in classificar(it["titulo"], it["nivel"] + " " + texto[:600], sal_ed):
             achados.append({"categoria": cat, "cargo": it["titulo"], "requisito": it["nivel"], "salario": sal_ed, "vagas": ""})
-        for cat, ch in (("Fisioterapia", "fisioterapia"), ("Biologia", "biologia")):
+        for cat, ch in (("Fisioterapia", "fisioterapia"), ("Enfermagem", "enfermagem"), ("Biologia", "biologia")):
             kw = next((p for p in K[ch] if p in texto.lower()), None)
             if kw and not any(a["categoria"] == cat for a in achados):
                 achados.append({"categoria": cat, "cargo": kw.capitalize() + " (citado no edital)", "requisito": "", "salario": None, "vagas": ""})
-    ordem = ["Fisioterapia", "Biologia", "TI", "Administrativo", "Nível médio"]
+    ordem = ["Fisioterapia", "Enfermagem", "Biologia", "TI", "Administrativo", "Nível médio"]
     cats = sorted({a["categoria"] for a in achados}, key=ordem.index)
     sals = [a["salario"] for a in achados if a["salario"]]
     low = texto.lower()

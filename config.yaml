@@ -2,6 +2,8 @@
 fontes:
   - {nome: "Ache Concursos - Minas Gerais", tipo: ache, url: "https://www.acheconcursos.com.br/concursos-minas-gerais", uf: "MG"}
   - {nome: "Ache Concursos - Federais",      tipo: ache, url: "https://www.acheconcursos.com.br/concursos-brasil",       uf: "Nacional"}
+  # Órgãos nacionais sediados em Brasília (conselhos federais, Rede Sarah etc.) ficam na lista do DF
+  - {nome: "Ache Concursos - Distrito Federal", tipo: ache, url: "https://www.acheconcursos.com.br/concursos-distrito-federal", uf: "DF"}
 
 # ===== PISOS SALARIAIS (conferidos no salário do CARGO) =====
 salario_medio_min: 3000
@@ -11,12 +13,19 @@ salario_adm_min: 12000
 # ===== CARGOS DE INTERESSE (busca no nome do cargo e nos requisitos) =====
 cargos:
   fisioterapia: [fisioterapeuta, fisioterapia]
+  # só o profissional de nível superior: o nome do cargo precisa ter 'enfermeiro(a)'; técnico/auxiliar ficam de fora
+  enfermagem: [enfermeiro, enfermeira]
+  enfermagem_excluir: [técnico, tecnico, auxiliar, atendente]
   biologia: [biólogo, biologo, biologia, ciências biológicas, ciencias biologicas]
   # cargo de TI: o próprio nome do cargo
-  ti: [tecnologia da informação, tecnologia da informacao, analista de sistemas, analista de dados, ciência de dados, ciencia de dados, analista de governança, analista de governanca, governança de ti, desenvolvedor, programador, segurança da informação, analista de ti, banco de dados, infraestrutura de ti]
+  ti: [tecnologia da informação, tecnologia da informacao, analista de sistemas, analista de dados, ciência de dados, ciencia de dados, analista de governança, analista de governanca, governança de ti, desenvolvedor, programador, segurança da informação, analista de ti, banco de dados, infraestrutura de ti, analista de suporte, analista de infraestrutura, service desk, desenvolvimento de sistemas, analista de desenvolvimento]
   # "Analista" cujo requisito exige formação em tecnologia
   ti_formacao: [informática, informatica, computação, computacao, sistemas de informação, sistemas de informacao, tecnologia da informação, tecnologia da informacao, engenharia de software, ciência de dados, análise de sistemas, tecnologia]
   adm_cargo: [analista, administrador, gestor, especialista em gestão]
+  # em editais sem tabela de requisitos, só conta como administrativo se o NOME do cargo for da área
+  adm_cargo_estrito: [administra, gestão, gestao, gestor, analista técnico, analista tecnico, analista de pessoal, recursos humanos, planejamento, processos, orçamento]
+  # órgãos do DF considerados de alcance nacional
+  federal_df: [conselho federal, conselho nacional, cofen, confef, federal, ministério, ministerio, agência nacional, agencia nacional, nacional, sarah, pioneiras, câmara dos deputados, senado, superior tribunal, tribunal superior, dataprev, serpro, ebserh, inss, ibge, banco central, fiocruz, anvisa, anatel, anac, receita]
   adm_formacao: [administração, administracao, gestão, gestao, processos gerenciais, qualquer curso superior, qualquer área, qualquer area, qualquer formação, qualquer formacao, curso superior completo, nível superior completo]
 
 beneficios: [auxílio-alimentação, auxílio alimentação, vale-alimentação, vale alimentação, auxílio-transporte, auxílio transporte, plano de saúde, assistência médica, assistência pré-escolar, auxílio-creche, auxílio saúde, gratificação, adicional, insalubridade, produtividade, vale-refeição, cesta básica]
