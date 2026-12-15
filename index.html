@@ -55,7 +55,7 @@ function draw(){
   k.innerHTML=K.map(x=>`<button class="kpi ${x[3]}" aria-pressed="${st==x[0]}" data-s="${x[0]}"><b>${x[2]}</b><span>${x[1]}</span></button>`).join("");
   k.querySelectorAll("button").forEach(b=>b.onclick=()=>{st=(st==b.dataset.s&&st!="todos")?"todos":b.dataset.s;draw()});
   chips(fa,["Todas",...new Set(all.flatMap(c=>c.categorias))],ar,v=>ar=v);
-  chips(fe,["Todos","MG","Nacional"],uf,v=>uf=v);
+  chips(fe,["Todos",...[...new Set(all.map(c=>c.uf))].sort()],uf,v=>uf=v);
   t.textContent={todos:"Concursos monitorados",aberto:"Só inscrições abertas",urgente:"Encerram em até 7 dias",breve:"Edital publicado (inscrições ainda não abriram)"}[st];
   const rows=all.filter(c=>ok(c));
   l.innerHTML=rows.length?rows.map(c=>{
