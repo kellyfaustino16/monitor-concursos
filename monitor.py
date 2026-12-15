@@ -124,7 +124,8 @@ def extrair(it):
                 achados.append({"categoria": cat, "cargo": kw.capitalize() + " (citado no edital)", "requisito": "", "salario": None, "vagas": ""})
         tl = texto.lower()    # TI: sem lista de cargos, vale se o edital cita cargo de TI e o maior salário passa do piso
         kw = next((p for p in K["ti"] if p in tl), None)
-        if kw and sal_ed and sal_ed > CFG["salario_ti_min"] and "superior" in (it["nivel"] + " " + tl[:600]).lower() \
+        docente = re.search(r"professor|docente|magist[ée]rio", it["titulo"].lower())   # área de disciplina não é cargo de TI
+        if kw and not docente and sal_ed and sal_ed > CFG["salario_ti_min"] and "superior" in (it["nivel"] + " " + tl[:600]).lower() \
                 and not any(a["categoria"] == "TI" for a in achados):
             achados.append({"categoria": "TI", "cargo": kw.capitalize() + " (citado no edital)", "requisito": it["nivel"], "salario": None, "vagas": ""})
     ordem = ["Fisioterapia", "Enfermagem", "Biologia", "TI", "Administrativo", "Nível médio"]
