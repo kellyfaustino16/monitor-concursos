@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T08:17",
+ "atualizado": "2026-12-16T19:14",
  "concursos": [
   {
    "titulo": "Edital Carmo da Cachoeira-MG: Prefeitura abre vagas na saúde",
@@ -953,6 +953,46 @@
    "qualquer_curso": false,
    "status": "edital publicado",
    "assinatura": "11da3589b3b3b6718fb5d4b0215d3594"
+  },
+  {
+   "titulo": "Concurso SES-DF 2027: Edital abre 2.379 vagas para Especialistas de R$ 4 mil",
+   "link": "https://www.acheconcursos.com.br/concursos-distrito-federal/concurso-ses-df-2026-2027-edital-inscricao-95413",
+   "uf": "DF",
+   "nivel": "Superior",
+   "lista_fim": "2027-03-09",
+   "lista_sal": 4191.37,
+   "estruturado": true,
+   "insc_ini": "2027-02-17",
+   "insc_fim": "2027-03-09",
+   "prova": "2027-05-02",
+   "vagas": "2.379",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    },
+    {
+     "categoria": "Biologia",
+     "cargo": "Biólogo (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Biologia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 4191.37,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "d816b13a411cffe284b57f8388c72a5b"
   },
   {
    "titulo": "UFMG abre concurso para Professor com salário de R$ 13.753",
