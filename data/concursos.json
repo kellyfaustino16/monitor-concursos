@@ -1,78 +1,6 @@
 {
- "atualizado": "2026-12-15T17:41",
+ "atualizado": "2026-12-16T08:17",
  "concursos": [
-  {
-   "titulo": "Prefeitura de Piranguçu-MG abre edital com vagas de até R$ 13.951",
-   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-pirangucu-mg-abre-edital-com-vagas-13-951-95232",
-   "uf": "MG",
-   "nivel": "Fundamental, Médio e Superior",
-   "lista_fim": "2026-12-15",
-   "lista_sal": 13951.64,
-   "estruturado": true,
-   "insc_ini": "2026-12-04",
-   "insc_fim": "2026-12-15",
-   "prova": null,
-   "vagas": null,
-   "cargos": [
-    {
-     "categoria": "Fisioterapia",
-     "cargo": "Fisioterapeuta (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    }
-   ],
-   "categorias": [
-    "Fisioterapia"
-   ],
-   "categoria": "Fisioterapia",
-   "salario": 13951.64,
-   "salario_rotulo": "maior salário do edital (conferir o cargo)",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "status": "inscrições abertas",
-   "assinatura": "55f187c053b6975126336a79c9fac1d2"
-  },
-  {
-   "titulo": "Edital de Alvinópolis-MG 2026 abre concurso com 172 vagas de até R$ 17.954",
-   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/edital-de-alvinopolis-mg-2026-abre-concurso-com-172-vagas-17-954-93204",
-   "uf": "MG",
-   "nivel": "Fundamental, Médio, Técnico e Superior",
-   "lista_fim": "2026-12-15",
-   "lista_sal": 17954.23,
-   "estruturado": true,
-   "insc_ini": "2026-11-16",
-   "insc_fim": "2026-12-15",
-   "prova": "2027-01-24",
-   "vagas": "172",
-   "cargos": [
-    {
-     "categoria": "Fisioterapia",
-     "cargo": "Fisioterapeuta (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    },
-    {
-     "categoria": "Enfermagem",
-     "cargo": "Enfermeiro (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    }
-   ],
-   "categorias": [
-    "Fisioterapia",
-    "Enfermagem"
-   ],
-   "categoria": "Fisioterapia",
-   "salario": 17954.23,
-   "salario_rotulo": "maior salário do edital (conferir o cargo)",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "status": "inscrições abertas",
-   "assinatura": "bc80213293f043ddc9308c132fbe3184"
-  },
   {
    "titulo": "Edital Carmo da Cachoeira-MG: Prefeitura abre vagas na saúde",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/edital-carmo-da-cachoeira-mg-prefeitura-abre-vagas-na-saude-93267",
@@ -620,8 +548,8 @@
    "salario_rotulo": "maior salário do edital (conferir o cargo)",
    "beneficios": [],
    "qualquer_curso": false,
-   "status": "edital publicado",
-   "assinatura": "b3651df351deb23cb9e34dce34f83af8"
+   "status": "inscrições abertas",
+   "assinatura": "b096727bd71cf1446529957fad403da0"
   },
   {
    "titulo": "Concurso Prefeitura de Paraguaçu-MG abre 100 vagas de até R$ 20 mil",
