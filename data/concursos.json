@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T09:04",
+ "atualizado": "2026-12-17T17:27",
  "concursos": [
   {
    "titulo": "Edital Carmo da Cachoeira-MG: Prefeitura abre vagas na saúde",
@@ -670,6 +670,40 @@
    "qualquer_curso": false,
    "status": "inscrições abertas",
    "assinatura": "0fe2bec2b2b16caa08c99cb2c6750751"
+  },
+  {
+   "titulo": "Concurso UFU-MG: Sai edital com 23 vagas para Professores",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-ufu-mg-sai-edital-com-23-vagas-para-professores-95426",
+   "uf": "MG",
+   "nivel": "Superior",
+   "lista_fim": "2027-01-28",
+   "lista_sal": 13753.95,
+   "estruturado": true,
+   "insc_ini": "2027-01-14",
+   "insc_fim": "2027-01-28",
+   "prova": "2027-03-14",
+   "vagas": "23",
+   "cargos": [
+    {
+     "categoria": "Biologia",
+     "cargo": "Ciências biológicas (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Biologia"
+   ],
+   "categoria": "Biologia",
+   "salario": 13753.95,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "auxílio-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "378fc4711f022b5bf9f26669a7e03580"
   },
   {
    "titulo": "Concurso Marinha 2026/2027: Editais abrem mais de 600 vagas no SMV para temporários",
