@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T22:09",
+ "atualizado": "2026-12-21T22:12",
  "concursos": [
   {
    "titulo": "Concurso Prefeitura Munhoz-MG 2026: Edital é divulgado",
@@ -578,6 +578,40 @@
    "qualquer_curso": false,
    "status": "inscrições abertas",
    "assinatura": "0fe2bec2b2b16caa08c99cb2c6750751"
+  },
+  {
+   "titulo": "Concurso ANPD 2027: Sai edital com 50 vagas de R$ 17.726",
+   "link": "https://www.acheconcursos.com.br/concursos-brasil/concurso-anpd-2027-edital-inscricao-95514",
+   "uf": "Nacional",
+   "nivel": "Superior",
+   "lista_fim": null,
+   "lista_sal": null,
+   "estruturado": true,
+   "insc_ini": "2026-12-28",
+   "insc_fim": "2027-01-25",
+   "prova": "2027-04-18",
+   "vagas": "50",
+   "cargos": [
+    {
+     "categoria": "TI",
+     "cargo": "Tecnologia da informação (citado no edital)",
+     "requisito": "Superior",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "TI"
+   ],
+   "categoria": "TI",
+   "salario": 17726.42,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "vale-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "1de6c72e27de69f961fe6b82181c89dd"
   },
   {
    "titulo": "Concurso UFU-MG: Sai edital com 23 vagas para Professores",
