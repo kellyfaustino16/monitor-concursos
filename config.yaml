@@ -5,6 +5,10 @@ fontes:
   # Órgãos nacionais sediados em Brasília (conselhos federais, Rede Sarah etc.) ficam na lista do DF
   - {nome: "Ache Concursos - Distrito Federal", tipo: ache, url: "https://www.acheconcursos.com.br/concursos-distrito-federal", uf: "DF"}
 
+# editais avulsos para acompanhar mesmo que ainda não apareçam na lista do site (a página precisa estar no Ache Concursos)
+links_extras:
+  - {url: "https://www.acheconcursos.com.br/concursos-brasil/concurso-anpd-2027-edital-inscricao-95514", uf: "Nacional", nivel: "Superior"}
+
 # ===== PISOS SALARIAIS (conferidos no salário do CARGO) =====
 salario_medio_min: 3000
 salario_ti_min: 12000
