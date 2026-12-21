@@ -79,6 +79,12 @@ def lista_cargos(soup):
             break
     return out
 
+def ti_nome(c):
+    """Nome do cargo é de TI/Dados? Siglas curtas (TI, TIC, BI, dados) só valem como palavra inteira."""
+    if re.search(r"\b(ti|tic|bi|dba|dados)\b", c): return True
+    longos = [p for p in K["ti_cargo"] if len(p) > 4 and p not in ("dados", "sistemas", "tecnologia", "informática", "informatica", "cloud")]
+    return any(p in c for p in longos) or bool(re.search(r"\b(analista|especialista|engenheiro|arquiteto|tecnologista|perito)\b.*\b(sistemas|tecnologia|inform[aá]tica|computa[cç][aã]o|software|redes)\b", c))
+
 def classificar(cargo, req, sal, fallback=None):
     c, tx = cargo.lower(), (cargo + " " + req).lower()
     sup = bool(re.search(r"superior|gradua|licenciatura|bacharel", tx))
@@ -88,8 +94,8 @@ def classificar(cargo, req, sal, fallback=None):
     if any(p in c for p in K["enfermagem"]) and not any(p in c for p in K["enfermagem_excluir"]): cats.append("Enfermagem")
     if any(p in tx for p in K["biologia"]): cats.append("Biologia")
     ref = sal or fallback          # sem salário do cargo: usa o maior do edital (só se já passar do piso)
-    if sup and ref and ref > CFG["salario_ti_min"] and (
-            any(p in c for p in K["ti"]) or ("analista" in c and any(p in req.lower() for p in K["ti_formacao"]))):
+    if sup and ref and ref > CFG["salario_ti_min"] and not re.search(r"professor|docente|magist[ée]rio", c) and (
+            any(p in c for p in K["ti"]) or ti_nome(c) or ("analista" in c and any(p in req.lower() for p in K["ti_formacao"]))):
         cats.append("TI")
     adm_ok = any(p in c for p in (K["adm_cargo"] if sal else K["adm_cargo_estrito"]))   # sem salário do cargo: nome mais restrito
     if sup and ref and ref > CFG["salario_adm_min"] and adm_ok \
@@ -128,6 +134,16 @@ def extrair(it):
         if kw and not docente and sal_ed and sal_ed > CFG["salario_ti_min"] and "superior" in (it["nivel"] + " " + tl[:600]).lower() \
                 and not any(a["categoria"] == "TI" for a in achados):
             achados.append({"categoria": "TI", "cargo": kw.capitalize() + " (citado no edital)", "requisito": it["nivel"], "salario": None, "vagas": ""})
+    foco = next((o for o in K.get("orgaos_foco", []) if re.search(r"\b" + re.escape(o) + r"\b", it["titulo"].lower() + " " + texto[:300].lower())), None)
+    docente_f = re.search(r"professor|docente|magist[ée]rio", it["titulo"].lower())
+    if foco and not docente_f and sal_ed and sal_ed > CFG["salario_adm_min"] and not any(a["categoria"] in ("TI", "Administrativo") for a in achados):
+        if cargos:
+            for c in cargos:
+                if re.search(r"superior|gradua|licenciatura|bacharel", (c["cargo"] + " " + c["req"]).lower()) and (c["salario"] or sal_ed) > CFG["salario_adm_min"]:
+                    achados.append({"categoria": "Administrativo", "cargo": c["cargo"], "requisito": c["req"], "salario": c["salario"], "vagas": c["vagas"]})
+        elif "superior" in (it["nivel"] + " " + texto[:800]).lower():
+            mc = re.search(r"cargos? (?:de|d[oa]s?) ([A-ZÀ-Ú][^.,;:\n]{5,90}?)(?: da | do | de carreira|\.|,| com )", texto)
+            achados.append({"categoria": "Administrativo", "cargo": (mc.group(1) if mc else it["titulo"]) + " (órgão acompanhado)", "requisito": it["nivel"], "salario": sal_ed, "vagas": vg.group(1) if vg else ""})
     ordem = ["Fisioterapia", "Enfermagem", "Biologia", "TI", "Administrativo", "Nível médio"]
     cats = sorted({a["categoria"] for a in achados}, key=ordem.index)
     sals = [a["salario"] for a in achados if a["salario"]]
