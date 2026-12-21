@@ -143,6 +143,8 @@ def extrair(it):
             achados.append({"categoria": "TI", "cargo": kw.capitalize() + " (citado no edital)", "requisito": it["nivel"], "salario": None, "vagas": ""})
     foco = next((o for o in K.get("orgaos_foco", []) if re.search(r"\b" + re.escape(o) + r"\b", it["titulo"].lower() + " " + texto[:300].lower())), None)
     docente_f = re.search(r"professor|docente|magist[ée]rio", it["titulo"].lower())
+    if foco and not cargos:    # órgão acompanhado sem lista de cargos: o cargo real do texto vale mais que um "(citado no edital)"
+        achados = [a for a in achados if not (a["categoria"] == "TI" and "(citado no edital)" in a["cargo"])]
     if foco and not docente_f and sal_ed and sal_ed > CFG["salario_adm_min"] and not any(a["categoria"] in ("TI", "Administrativo") for a in achados):
         if cargos:
             for c in cargos:
@@ -150,7 +152,9 @@ def extrair(it):
                     achados.append({"categoria": "Administrativo", "cargo": c["cargo"], "requisito": c["req"], "salario": c["salario"], "vagas": c["vagas"]})
         elif "superior" in (it["nivel"] + " " + texto[:800]).lower():
             mc = re.search(r"cargos? (?:de|d[oa]s?) ([A-ZÀ-Ú][^.,;:\n]{5,90}?)(?: da | do | de carreira|\.|,| com )", texto)
-            achados.append({"categoria": "Administrativo", "cargo": (mc.group(1) if mc else it["titulo"]) + " (órgão acompanhado)", "requisito": it["nivel"], "salario": sal_ed, "vagas": vg.group(1) if vg else ""})
+            nome = mc.group(1) if mc else it["titulo"]
+            cat = (classificar(nome, it["nivel"] + " superior", sal_ed) or ["Administrativo"])[0]
+            achados.append({"categoria": cat, "cargo": nome + " (órgão acompanhado)", "requisito": it["nivel"], "salario": sal_ed, "vagas": vg.group(1) if vg else ""})
     ordem = ["Fisioterapia", "Enfermagem", "Biologia", "TI", "Administrativo", "Nível médio"]
     cats = sorted({a["categoria"] for a in achados}, key=ordem.index)
     sals = [a["salario"] for a in achados if a["salario"]]
