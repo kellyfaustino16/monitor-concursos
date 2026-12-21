@@ -50,6 +50,13 @@ def coletar():
             for it in listar(f): itens[it["link"]] = it
         except Exception as ex:
             print("Falha na fonte", f["nome"], ex)
+    for u in CFG.get("links_extras") or []:      # editais que você quer acompanhar mesmo fora da lista do site
+        try:
+            h1 = BeautifulSoup(get(u["url"]).text, "html.parser").find("h1")
+            itens.setdefault(u["url"], {"titulo": h1.get_text(" ", strip=True) if h1 else u["url"], "link": u["url"],
+                             "uf": u.get("uf", "Nacional"), "nivel": u.get("nivel", "Superior"), "lista_fim": None, "lista_sal": None})
+        except Exception as ex:
+            print("Falha no link extra", u["url"], ex)
     return list(itens.values())
 
 def tabela_cargos(soup):
