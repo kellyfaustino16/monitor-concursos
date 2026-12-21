@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T20:37",
+ "atualizado": "2026-12-21T22:09",
  "concursos": [
   {
    "titulo": "Concurso Prefeitura Munhoz-MG 2026: Edital é divulgado",
@@ -712,6 +712,40 @@
    "qualquer_curso": false,
    "status": "edital publicado",
    "assinatura": "3856a7068419107db77d6022223e02a0"
+  },
+  {
+   "titulo": "Concurso Receita Federal 2026/2027: Inscrição é aberta para Analista e Auditor",
+   "link": "https://www.acheconcursos.com.br/concursos-brasil/concurso-receita-federal-2026-2027-edital-inscricao-95459",
+   "uf": "Nacional",
+   "nivel": "Superior",
+   "lista_fim": "2027-02-04",
+   "lista_sal": 22921.71,
+   "estruturado": true,
+   "insc_ini": "2026-12-21",
+   "insc_fim": "2027-02-04",
+   "prova": "2027-03-21",
+   "vagas": "146",
+   "cargos": [
+    {
+     "categoria": "Administrativo",
+     "cargo": "Auditor-Fiscal e Analista-Tributário nas carreiras tributária e aduaneira (órgão acompanhado)",
+     "requisito": "Superior",
+     "salario": 22921.71,
+     "vagas": "146"
+    }
+   ],
+   "categorias": [
+    "Administrativo"
+   ],
+   "categoria": "Administrativo",
+   "salario": 22921.71,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "auxílio-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "5c3bc7522c59a875f203636f9ae8d4c6"
   },
   {
    "titulo": "Piedade do Rio Grande-MG abre novo edital com seis vagas na saúde",
