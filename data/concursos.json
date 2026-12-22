@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T09:43",
+ "atualizado": "2026-12-22T18:31",
  "concursos": [
   {
    "titulo": "Concurso Prefeitura Munhoz-MG 2026: Edital é divulgado",
@@ -965,6 +965,49 @@
    "assinatura": "11da3589b3b3b6718fb5d4b0215d3594"
   },
   {
+   "titulo": "Concurso SEDF 2027: Edital sai e abre inscrições para 10.604 vagas",
+   "link": "https://www.acheconcursos.com.br/concursos-distrito-federal/concurso-sedf-2027-edital-e-inscricao-para-10-604-vagas-95544",
+   "uf": "DF",
+   "nivel": "Superior",
+   "lista_fim": "2027-03-08",
+   "lista_sal": 6749.1,
+   "estruturado": true,
+   "insc_ini": "2027-01-26",
+   "insc_fim": "2027-03-08",
+   "prova": "2027-05-16",
+   "vagas": "10.604",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapia (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    },
+    {
+     "categoria": "Biologia",
+     "cargo": "Biologia (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Biologia"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 6749.1,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [
+    "gratificação",
+    "vale-alimentação"
+   ],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "685fb92296057a5202ce3276f522e4db"
+  },
+  {
    "titulo": "Concurso SES-DF 2027: Edital abre 2.379 vagas para Especialistas de R$ 4 mil",
    "link": "https://www.acheconcursos.com.br/concursos-distrito-federal/concurso-ses-df-2026-2027-edital-inscricao-95413",
    "uf": "DF",
@@ -1003,6 +1046,100 @@
    "qualquer_curso": false,
    "status": "edital publicado",
    "assinatura": "d816b13a411cffe284b57f8388c72a5b"
+  },
+  {
+   "titulo": "Concurso Prefeitura Caparaó-MG 2027 abre edital com 87 vagas",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-caparao-mg-2027-edital-87-vagas-95547",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-03-23",
+   "lista_sal": 5692.6,
+   "estruturado": true,
+   "insc_ini": "2027-02-22",
+   "insc_fim": "2027-03-23",
+   "prova": "2027-04-25",
+   "vagas": "87",
+   "cargos": [
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro, 20 horas",
+     "requisito": "Nível superior",
+     "salario": null,
+     "vagas": "1"
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro, 40 horas",
+     "requisito": "Nível superior",
+     "salario": null,
+     "vagas": "1"
+    },
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta",
+     "requisito": "Nível superior",
+     "salario": null,
+     "vagas": "2"
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Enfermagem"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 5692.6,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "9abcf40921148c1423f0484e4054b53b"
+  },
+  {
+   "titulo": "Edital Campo do Meio-MG abre 226 vagas de R$ 4.576 via concurso",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/campo-do-meio-mg-2026-abre-226-vagas-4-576-concurso-95546",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2027-03-23",
+   "lista_sal": 4576.01,
+   "estruturado": true,
+   "insc_ini": "2027-02-23",
+   "insc_fim": "2027-03-23",
+   "prova": "2027-04-24",
+   "vagas": "226",
+   "cargos": [
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro",
+     "requisito": "Nível superior completo",
+     "salario": null,
+     "vagas": "3"
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro da Comunidade",
+     "requisito": "Nível superior completo",
+     "salario": null,
+     "vagas": "3"
+    },
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta",
+     "requisito": "Nível superior completo",
+     "salario": null,
+     "vagas": "1"
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Enfermagem"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 4576.01,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "699f498ddd4e9619805fc0e6459b6e5c"
   },
   {
    "titulo": "UFMG abre concurso para Professor com salário de R$ 13.753",
