@@ -1,38 +1,6 @@
 {
- "atualizado": "2026-12-22T18:31",
+ "atualizado": "2026-12-23T00:54",
  "concursos": [
-  {
-   "titulo": "Concurso Prefeitura Munhoz-MG 2026: Edital é divulgado",
-   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-munhoz-mg-2026-edital-e-divulgado-93509",
-   "uf": "MG",
-   "nivel": "Superior",
-   "lista_fim": "2026-12-22",
-   "lista_sal": 1621.0,
-   "estruturado": true,
-   "insc_ini": "2026-11-23",
-   "insc_fim": "2026-12-22",
-   "prova": "2027-01-24",
-   "vagas": "6",
-   "cargos": [
-    {
-     "categoria": "Fisioterapia",
-     "cargo": "Fisioterapeuta (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    }
-   ],
-   "categorias": [
-    "Fisioterapia"
-   ],
-   "categoria": "Fisioterapia",
-   "salario": 1621.0,
-   "salario_rotulo": "maior salário do edital (conferir o cargo)",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "status": "inscrições abertas",
-   "assinatura": "b69c39d153087f2c478986b7ad086f94"
-  },
   {
    "titulo": "Concurso Hospital Municipal Dr. Gil Alves-MG 2026: Sai edital com 183 vagas",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-hospital-municipal-dr-gil-alves-mg-2026-sai-edital-com-183-vagas-93410",
@@ -544,8 +512,8 @@
    "salario_rotulo": "maior salário dos cargos de interesse",
    "beneficios": [],
    "qualquer_curso": false,
-   "status": "edital publicado",
-   "assinatura": "f11e9f4b73c29d34aa22d64e5ca3d1a4"
+   "status": "inscrições abertas",
+   "assinatura": "80e45858aa9f7979da5b0b8e1f61ef14"
   },
   {
    "titulo": "Concurso UFV-MG: 2 editais saem para Professor Assistente",
