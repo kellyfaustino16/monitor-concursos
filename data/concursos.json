@@ -1,6 +1,46 @@
 {
- "atualizado": "2026-12-23T18:27",
+ "atualizado": "2026-12-24T01:01",
  "concursos": [
+  {
+   "titulo": "Processo Seletivo Prefeitura de Luisburgo-MG abre 111 vagas de até R$ 5 mil",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/processo-seletivo-prefeitura-de-luisburgo-mg-111-vagas-95603",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio, Técnico e Superior",
+   "lista_fim": "2026-12-27",
+   "lista_sal": 5010.16,
+   "estruturado": true,
+   "insc_ini": "0006-12-21",
+   "insc_fim": "2026-12-27",
+   "prova": "2027-01-01",
+   "vagas": "111",
+   "cargos": [
+    {
+     "categoria": "Fisioterapia",
+     "cargo": "Fisioterapeuta (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    },
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Fisioterapia",
+    "Enfermagem"
+   ],
+   "categoria": "Fisioterapia",
+   "salario": 5010.16,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "b6696a9cd36dec2064791f17f5fcf220"
+  },
   {
    "titulo": "Concurso Hospital Municipal Dr. Gil Alves-MG 2026: Sai edital com 183 vagas",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-hospital-municipal-dr-gil-alves-mg-2026-sai-edital-com-183-vagas-93410",
@@ -1014,6 +1054,38 @@
    "qualquer_curso": false,
    "status": "edital publicado",
    "assinatura": "d816b13a411cffe284b57f8388c72a5b"
+  },
+  {
+   "titulo": "Concurso Prefeitura de Santa Bárbara do Tugúrio-MG 2027: Sai edital com 38 vagas",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-santa-barbara-do-tugurio-mg-2027-95592",
+   "uf": "MG",
+   "nivel": "Fundamental, Médio e Superior",
+   "lista_fim": "2027-03-23",
+   "lista_sal": 10059.86,
+   "estruturado": true,
+   "insc_ini": "2027-02-22",
+   "insc_fim": "2027-03-23",
+   "prova": "2027-04-25",
+   "vagas": "38",
+   "cargos": [
+    {
+     "categoria": "Enfermagem",
+     "cargo": "Enfermeiro (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Enfermagem"
+   ],
+   "categoria": "Enfermagem",
+   "salario": 10059.86,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "97ca935b132f6f950e639ce4969e8aaf"
   },
   {
    "titulo": "Concurso Prefeitura Caparaó-MG 2027 abre edital com 87 vagas",
