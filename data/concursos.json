@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T09:16",
+ "atualizado": "2026-12-26T17:09",
  "concursos": [
   {
    "titulo": "Processo Seletivo Prefeitura de Luisburgo-MG abre 111 vagas de até R$ 5 mil",
@@ -1054,6 +1054,38 @@
    "qualquer_curso": false,
    "status": "edital publicado",
    "assinatura": "d816b13a411cffe284b57f8388c72a5b"
+  },
+  {
+   "titulo": "Prefeitura de Mercês-MG abre 25 vagas para Agente de Saúde e Endemias",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-merces-mg-abre-25-vagas-para-agente-de-saude-e-endemias-95628",
+   "uf": "MG",
+   "nivel": "Médio",
+   "lista_fim": "2027-03-23",
+   "lista_sal": 3242.0,
+   "estruturado": true,
+   "insc_ini": "2027-02-22",
+   "insc_fim": "2027-03-23",
+   "prova": "2027-04-25",
+   "vagas": "25",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Prefeitura de Mercês-MG abre 25 vagas para Agente de Saúde e Endemias",
+     "requisito": "Médio",
+     "salario": 3242.0,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 3242.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "713860e15a0137c5ea77b5f69a7b5352"
   },
   {
    "titulo": "Concurso Prefeitura de Santa Bárbara do Tugúrio-MG 2027: Sai edital com 38 vagas",
