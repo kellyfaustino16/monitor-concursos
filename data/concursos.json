@@ -1,46 +1,6 @@
 {
- "atualizado": "2026-12-27T19:20",
+ "atualizado": "2026-12-28T00:27",
  "concursos": [
-  {
-   "titulo": "Processo Seletivo Prefeitura de Luisburgo-MG abre 111 vagas de até R$ 5 mil",
-   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/processo-seletivo-prefeitura-de-luisburgo-mg-111-vagas-95603",
-   "uf": "MG",
-   "nivel": "Fundamental, Médio, Técnico e Superior",
-   "lista_fim": "2026-12-27",
-   "lista_sal": 5010.16,
-   "estruturado": true,
-   "insc_ini": "0006-12-21",
-   "insc_fim": "2026-12-27",
-   "prova": "2027-01-01",
-   "vagas": "111",
-   "cargos": [
-    {
-     "categoria": "Fisioterapia",
-     "cargo": "Fisioterapeuta (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    },
-    {
-     "categoria": "Enfermagem",
-     "cargo": "Enfermeiro (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    }
-   ],
-   "categorias": [
-    "Fisioterapia",
-    "Enfermagem"
-   ],
-   "categoria": "Fisioterapia",
-   "salario": 5010.16,
-   "salario_rotulo": "maior salário do edital (conferir o cargo)",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "status": "inscrições abertas",
-   "assinatura": "b6696a9cd36dec2064791f17f5fcf220"
-  },
   {
    "titulo": "Concurso Hospital Municipal Dr. Gil Alves-MG 2026: Sai edital com 183 vagas",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-hospital-municipal-dr-gil-alves-mg-2026-sai-edital-com-183-vagas-93410",
@@ -618,8 +578,8 @@
     "vale-alimentação"
    ],
    "qualquer_curso": false,
-   "status": "edital publicado",
-   "assinatura": "7a10b08069be2cf74b0a6d9a09981d0b"
+   "status": "inscrições abertas",
+   "assinatura": "0a3c7008e8e9131241d51601bc83fdae"
   },
   {
    "titulo": "Concurso UFU-MG: Sai edital com 23 vagas para Professores",
@@ -752,8 +712,8 @@
     "auxílio-alimentação"
    ],
    "qualquer_curso": false,
-   "status": "edital publicado",
-   "assinatura": "3856a7068419107db77d6022223e02a0"
+   "status": "inscrições abertas",
+   "assinatura": "61307ca411fe7dc2169c9422aa74494e"
   },
   {
    "titulo": "Concurso Receita Federal 2026/2027: Inscrição é aberta para Analista e Auditor",
