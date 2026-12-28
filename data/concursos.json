@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T10:38",
+ "atualizado": "2026-12-28T21:50",
  "concursos": [
   {
    "titulo": "Concurso Hospital Municipal Dr. Gil Alves-MG 2026: Sai edital com 183 vagas",
@@ -548,12 +548,12 @@
    "assinatura": "0fe2bec2b2b16caa08c99cb2c6750751"
   },
   {
-   "titulo": "Concurso ANPD 2027: Sai edital com 50 vagas de R$ 17.726",
+   "titulo": "Concurso ANPD 2027: Inscrição é aberta para 50 vagas de R$ 17.726",
    "link": "https://www.acheconcursos.com.br/concursos-brasil/concurso-anpd-2027-edital-inscricao-95514",
    "uf": "Nacional",
    "nivel": "Superior",
-   "lista_fim": null,
-   "lista_sal": null,
+   "lista_fim": "2027-01-25",
+   "lista_sal": 17726.42,
    "estruturado": true,
    "insc_ini": "2026-12-28",
    "insc_fim": "2027-01-25",
@@ -716,7 +716,7 @@
    "assinatura": "61307ca411fe7dc2169c9422aa74494e"
   },
   {
-   "titulo": "Concurso Receita Federal 2026/2027: Inscrição é aberta para Analista e Auditor",
+   "titulo": "Concurso Receita Federal 2026/2027: Inscrição aberta para 146 vagas",
    "link": "https://www.acheconcursos.com.br/concursos-brasil/concurso-receita-federal-2026-2027-edital-inscricao-95459",
    "uf": "Nacional",
    "nivel": "Superior",
