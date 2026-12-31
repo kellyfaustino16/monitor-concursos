@@ -1,78 +1,6 @@
 {
- "atualizado": "2026-12-30T21:00",
+ "atualizado": "2026-12-31T01:31",
  "concursos": [
-  {
-   "titulo": "Prefeitura de São Romão-MG abre edital com 31 oportunidades para dois cargos",
-   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-sao-romao-mg-abre-edital-31-oportunidades-93638",
-   "uf": "MG",
-   "nivel": "Médio",
-   "lista_fim": "2026-12-30",
-   "lista_sal": 3242.0,
-   "estruturado": true,
-   "insc_ini": "2026-11-30",
-   "insc_fim": "2026-12-30",
-   "prova": "2027-01-30",
-   "vagas": "31",
-   "cargos": [
-    {
-     "categoria": "Nível médio",
-     "cargo": "Prefeitura de São Romão-MG abre edital com 31 oportunidades para dois cargos",
-     "requisito": "Médio",
-     "salario": 3242.0,
-     "vagas": ""
-    }
-   ],
-   "categorias": [
-    "Nível médio"
-   ],
-   "categoria": "Nível médio",
-   "salario": 3242.0,
-   "salario_rotulo": "maior salário do edital (conferir o cargo)",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "status": "inscrições abertas",
-   "assinatura": "e8413ea026f5cd2bc34e3afae99c5fd9"
-  },
-  {
-   "titulo": "Concurso Prefeitura de Patis-MG 2026: Sai edital com 154 vagas",
-   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-prefeitura-de-patis-mg-2026-sai-edital-com-154-vagas-93581",
-   "uf": "MG",
-   "nivel": "Fundamental, Médio, Técnico e Superior",
-   "lista_fim": "2026-12-30",
-   "lista_sal": 13500.0,
-   "estruturado": true,
-   "insc_ini": "2026-12-03",
-   "insc_fim": "2026-12-30",
-   "prova": "2027-01-31",
-   "vagas": "154",
-   "cargos": [
-    {
-     "categoria": "Fisioterapia",
-     "cargo": "Fisioterapeuta (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    },
-    {
-     "categoria": "Enfermagem",
-     "cargo": "Enfermeiro (citado no edital)",
-     "requisito": "",
-     "salario": null,
-     "vagas": ""
-    }
-   ],
-   "categorias": [
-    "Fisioterapia",
-    "Enfermagem"
-   ],
-   "categoria": "Fisioterapia",
-   "salario": 13500.0,
-   "salario_rotulo": "maior salário do edital (conferir o cargo)",
-   "beneficios": [],
-   "qualquer_curso": false,
-   "status": "inscrições abertas",
-   "assinatura": "3112e3def922d7273f76a2985fe5f0f7"
-  },
   {
    "titulo": "Prefeitura de Salto da Divisa-MG abre 21 vagas na Saúde; veja edital",
    "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-salto-da-divisa-mg-abre-21-vagas-para-agente-de-saude-e-endemias-93681",
@@ -107,6 +35,38 @@
    "qualquer_curso": false,
    "status": "inscrições abertas",
    "assinatura": "0179e456137c5ae91e3ec6df11e95146"
+  },
+  {
+   "titulo": "Edital Aeronáutica 2026/2027: Saiu concurso com 173 vagas para Sargentos EAGS",
+   "link": "https://www.acheconcursos.com.br/concursos-aeronautica/edital-aeronautica-2026-saiu-concurso-173-vagas-95370",
+   "uf": "Nacional",
+   "nivel": "Médio e Técnico",
+   "lista_fim": "2027-01-05",
+   "lista_sal": 4177.0,
+   "estruturado": true,
+   "insc_ini": "2026-12-15",
+   "insc_fim": "2027-01-05",
+   "prova": "2027-04-11",
+   "vagas": "173",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Edital Aeronáutica 2026/2027: Saiu concurso com 173 vagas para Sargentos EAGS",
+     "requisito": "Médio e Técnico",
+     "salario": 4177.0,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 4177.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "df0e81c071b6121bd690c6e6de700e77"
   },
   {
    "titulo": "Edital Luislândia-MG 2027: Prefeitura abre concurso com mais de 80 vagas",
