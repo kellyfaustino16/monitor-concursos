@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T10:30",
+ "atualizado": "2027-01-02T01:46",
  "concursos": [
   {
    "titulo": "Prefeitura de Salto da Divisa-MG abre 21 vagas na Saúde; veja edital",
@@ -35,6 +35,38 @@
    "qualquer_curso": false,
    "status": "inscrições abertas",
    "assinatura": "0179e456137c5ae91e3ec6df11e95146"
+  },
+  {
+   "titulo": "Edital Aeronáutica 2026/2027: Saiu concurso com 173 vagas para Sargentos EAGS",
+   "link": "https://www.acheconcursos.com.br/concursos-aeronautica/edital-aeronautica-2026-saiu-concurso-173-vagas-95370",
+   "uf": "Nacional",
+   "nivel": "Médio e Técnico",
+   "lista_fim": "2027-01-05",
+   "lista_sal": 4177.0,
+   "estruturado": true,
+   "insc_ini": "2026-12-15",
+   "insc_fim": "2027-01-05",
+   "prova": "2027-04-11",
+   "vagas": "173",
+   "cargos": [
+    {
+     "categoria": "Nível médio",
+     "cargo": "Edital Aeronáutica 2026/2027: Saiu concurso com 173 vagas para Sargentos EAGS",
+     "requisito": "Médio e Técnico",
+     "salario": 4177.0,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Nível médio"
+   ],
+   "categoria": "Nível médio",
+   "salario": 4177.0,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "inscrições abertas",
+   "assinatura": "df0e81c071b6121bd690c6e6de700e77"
   },
   {
    "titulo": "Edital Luislândia-MG 2027: Prefeitura abre concurso com mais de 80 vagas",
@@ -993,6 +1025,38 @@
    "qualquer_curso": false,
    "status": "edital publicado",
    "assinatura": "699f498ddd4e9619805fc0e6459b6e5c"
+  },
+  {
+   "titulo": "Concurso Ambiental MG 2027: Sai edital unificado com 307 vagas em 6 órgãos",
+   "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-ambiental-mg-2027-sai-edital-unificado-com-307-vagas-em-6-orgaos-95745",
+   "uf": "MG",
+   "nivel": "Médio e Superior",
+   "lista_fim": "2027-03-30",
+   "lista_sal": 4551.1,
+   "estruturado": true,
+   "insc_ini": "2027-03-01",
+   "insc_fim": "2027-03-30",
+   "prova": "2027-05-16",
+   "vagas": "307",
+   "cargos": [
+    {
+     "categoria": "Biologia",
+     "cargo": "Biologia (citado no edital)",
+     "requisito": "",
+     "salario": null,
+     "vagas": ""
+    }
+   ],
+   "categorias": [
+    "Biologia"
+   ],
+   "categoria": "Biologia",
+   "salario": 4551.1,
+   "salario_rotulo": "maior salário do edital (conferir o cargo)",
+   "beneficios": [],
+   "qualquer_curso": false,
+   "status": "edital publicado",
+   "assinatura": "8bf7af5870084fcae1ce83412f459cfb"
   },
   {
    "titulo": "Prefeitura de Rio do Prado-MG abre concurso público para 2027",
